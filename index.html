@@ -1,1423 +1,1454 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>South Park Clothing Academy - Interactive A2 English Game</title>
-    <!-- Tailwind CSS para estilização moderna -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Fontes pesadas de desenho animado e escrita à mão para combinar com South Park -->
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Permanent+Marker&family=Short+Stack&display=swap" rel="stylesheet">
-    <!-- Ícones do FontAwesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        body {
-            font-family: 'Fredoka', sans-serif;
-            background-color: #8b5a2b; /* Piso de madeira marrom combinando com a imagem de referência */
-            background-image: linear-gradient(#5c3a21 2px, transparent 2px);
-            background-size: 100% 45px;
-            min-height: 100vh;
-            overflow-x: hidden;
-        }
-
-        /* Estilo de papelão de construção rígido com sombras deslocadas sólidas */
-        .paper-card {
-            border: 3px solid #000000;
-            box-shadow: 6px 6px 0px #000000;
-            background-color: #f4ece1; /* Fundo de folha de papel creme */
-        }
-
-        .inner-paper-card {
-            border: 2px solid #000000;
-            background-color: #efe7d3;
-            box-shadow: 3px 3px 0px #000000;
-        }
-
-        /* Estados de animação do personagem */
-        @keyframes sp-bounce {
-            0%, 100% { transform: translateY(0) scaleY(1); }
-            50% { transform: translateY(-10px) scaleY(0.96); }
-        }
-        .bouncing-character {
-            animation: sp-bounce 0.8s infinite ease-in-out;
-        }
-
-        @keyframes sp-dance {
-            0%, 100% { transform: rotate(-4deg) translateY(0); }
-            50% { transform: rotate(4deg) translateY(-5px); }
-        }
-        .dancing-character {
-            animation: sp-dance 0.6s infinite ease-in-out;
-        }
-
-        /* Animação para o Toallín */
-        @keyframes towelie-sway {
-            0%, 100% { transform: rotate(-4deg) scaleY(1); }
-            50% { transform: rotate(4deg) scaleY(1.04) translateY(-4px); }
-        }
-        .towelie-animated {
-            animation: towelie-sway 0.8s infinite ease-in-out;
-        }
-
-        /* Barra de rolagem personalizada estilo papelão de construção */
-        .grid-scroll::-webkit-scrollbar {
-            width: 10px;
-        }
-        .grid-scroll::-webkit-scrollbar-track {
-            background: #e4dcd1;
-            border-left: 3px solid #000;
-        }
-        .grid-scroll::-webkit-scrollbar-thumb {
-            background: #a0988d;
-            border: 3px solid #000;
-            border-radius: 0px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animal Adventure - English Learning Lab</title>
+  <!-- Tailwind CSS CDN para estilos responsivos premium -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Estilos personalizados para animaciones y scrollbars limpios */
+    .wiggling {
+      animation: wiggle 0.5s ease-in-out;
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      25% { transform: scale(1.05) rotate(3deg); }
+      75% { transform: scale(1.05) rotate(-3deg); }
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
 </head>
-<body class="p-2 sm:p-4 text-gray-900 flex flex-col justify-between min-h-screen">
+<body class="min-h-screen bg-gradient-to-tr from-[#FEF2F2] via-[#F0FDF4] to-[#EFF6FF] text-slate-800 p-2 sm:p-4 flex flex-col justify-between font-sans select-none overflow-x-hidden">
 
-    <!-- Banner do cabeçalho do aplicativo com design de recorte de papel -->
-    <header class="max-w-7xl w-full mx-auto bg-white border-4 border-black p-4 mb-4 shadow-[6px_6px_0px_rgba(0,0,0,1)] text-center relative">
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-black uppercase select-none">
-            SOUTH PARK CLOTHING ACADEMY (A2 English)
-        </h1>
-    </header>
+  <!-- CABECERA DE LA APP -->
+  <header class="max-w-6xl w-full mx-auto bg-white/95 border-b-4 border-sky-400 shadow-xl rounded-3xl p-3 flex flex-col sm:flex-row justify-between items-center gap-3 relative z-10">
+    <div class="flex items-center gap-3 cursor-pointer" onclick="changeScreen('welcome')">
+      <div class="bg-gradient-to-tr from-sky-400 to-indigo-500 text-white text-2xl p-2 rounded-2xl shadow-md transform hover:rotate-12 transition-transform duration-200">
+        🦁
+      </div>
+      <div>
+        <h1 class="text-xl sm:text-2xl font-black text-sky-600 tracking-wider animate-pulse">ANIMAL ADVENTURE</h1>
+        <p class="text-[10px] font-black text-emerald-500 uppercase tracking-widest">Interactive English Lab</p>
+      </div>
+    </div>
 
-    <!-- Espaço de trabalho interativo principal (Cena da sala de aula / Spot mutável) -->
-    <main class="max-w-7xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch mb-6">
+    <div class="flex flex-wrap items-center gap-2">
+      <span id="ranger-rank" class="px-4 py-1.5 rounded-full font-black text-xs uppercase tracking-wide shadow-sm">
+        Junior Ranger 🐾
+      </span>
+      <div class="flex items-center gap-1.5 bg-amber-100 px-4 py-1.5 rounded-full border-2 border-amber-400 shadow-md">
+        <span class="text-xl animate-bounce">⭐</span>
+        <span id="star-counter" class="font-extrabold text-amber-700 text-base">0 Stars</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL: ÁLBUM LATERAL + CONSOLA DE JUEGOS -->
+  <div class="max-w-6xl w-full mx-auto mt-4 grid grid-cols-1 lg:grid-cols-4 gap-4 items-stretch flex-grow">
+    
+    <!-- BARRA LATERAL: ÁLBUM DE ESTAMPAS -->
+    <aside class="bg-white/90 border-2 border-emerald-300 rounded-3xl p-3 shadow-lg flex flex-col justify-between max-h-[580px] lg:max-h-full">
+      <div>
+        <div class="flex justify-between items-center mb-2">
+          <h3 class="font-black text-sm text-emerald-700 uppercase tracking-wider">✨ Sticker Album</h3>
+          <span id="sticker-ratio" class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">
+            0 / 25
+          </span>
+        </div>
+        <p class="text-[11px] font-bold text-slate-500 mb-2 leading-tight">
+          Explore the animal kingdom to unlock gorgeous stickers!
+        </p>
         
-        <!-- Lado esquerdo: Painel de mudança de personagem, Spots e progresso -->
-        <section class="lg:col-span-3 flex flex-col justify-between gap-4">
-            <div class="paper-card rounded-none p-4 flex-grow flex flex-col gap-4">
-                
-                <!-- Selector de Personajes (Stan, Wendy, Kyle, Kenny) -->
-                <div class="bg-[#efe7d3] border-3 border-black p-3 shadow-[4px_4px_0px_black] relative">
-                    <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-16 h-5 bg-amber-100/70 border border-dashed border-gray-400 rotate-[-1deg]"></div>
-                    
-                    <div class="grid grid-cols-2 gap-2 mb-2 mt-1">
-                        <!-- Stan -->
-                        <button onclick="changeCharacter('stan')" id="char-btn-stan" class="border-2 border-black bg-white hover:bg-sky-50 p-1.5 rounded-none flex flex-col items-center justify-center transition-all shadow-[2px_2px_0px_rgba(0,0,0,1)] relative overflow-hidden">
-                            <svg viewBox="0 0 100 110" class="w-12 h-12 drop-shadow-sm">
-                                <circle cx="50" cy="55" r="30" fill="#ffdcb4" stroke="#000" stroke-width="2.5"/>
-                                <ellipse cx="40" cy="53" rx="9" ry="11" fill="#fff" stroke="#000" stroke-width="2"/>
-                                <ellipse cx="60" cy="53" rx="9" ry="11" fill="#fff" stroke="#000" stroke-width="2"/>
-                                <circle cx="44" cy="54" r="2.5" fill="#000"/>
-                                <circle cx="56" cy="54" r="2.5" fill="#000"/>
-                                <path d="M 23 45 C 23 15, 77 15, 77 45 Z" fill="#3498db" stroke="#000" stroke-width="2.5"/>
-                                <circle cx="50" cy="18" r="6" fill="#e74c3c" stroke="#000" stroke-width="1.8"/>
-                                <path d="M 21 42 Q 50 32 79 42 L 77 48 Q 50 38 23 48 Z" fill="#e74c3c" stroke="#000" stroke-width="1.8"/>
-                            </svg>
-                            <span class="text-[9px] font-black uppercase mt-1">STAN</span>
-                            <div id="badge-stan" class="absolute top-0.5 right-0.5 bg-green-500 border border-black w-2.5 h-2.5 rounded-full"></div>
-                        </button>
-                        
-                        <!-- Wendy -->
-                        <button onclick="changeCharacter('wendy')" id="char-btn-wendy" class="border-2 border-black bg-white hover:bg-pink-50 p-1.5 rounded-none flex flex-col items-center justify-center transition-all shadow-[2px_2px_0px_rgba(0,0,0,1)] relative overflow-hidden">
-                            <svg viewBox="0 0 100 110" class="w-12 h-12 drop-shadow-sm">
-                                <path d="M 20 50 Q 15 95 30 100 L 70 100 Q 85 95 80 50 Z" fill="#1a1a1a" stroke="#000" stroke-width="2.5"/>
-                                <circle cx="50" cy="55" r="30" fill="#ffdcb4" stroke="#000" stroke-width="2.5"/>
-                                <ellipse cx="40" cy="53" rx="9" ry="11" fill="#fff" stroke="#000" stroke-width="2"/>
-                                <ellipse cx="60" cy="53" rx="9" ry="11" fill="#fff" stroke="#000" stroke-width="2"/>
-                                <circle cx="44" cy="54" r="2.5" fill="#000"/>
-                                <circle cx="56" cy="54" r="2.5" fill="#000"/>
-                                <path d="M 20 45 C 10 20, 90 20, 80 45 Z" fill="#ff5fa2" stroke="#000" stroke-width="2.5"/>
-                                <path d="M 19 43 Q 50 32 81 43 L 79 49 Q 50 38 21 49 Z" fill="#2c3e50" stroke="#000" stroke-width="1.5"/>
-                                <circle cx="50" cy="20" r="5" fill="#000" stroke="#000" stroke-width="1.5"/>
-                            </svg>
-                            <span class="text-[9px] font-black uppercase mt-1">WENDY</span>
-                            <div id="badge-wendy" class="absolute top-0.5 right-0.5 bg-green-500 border border-black w-2.5 h-2.5 rounded-full hidden"></div>
-                        </button>
+        <!-- Rejilla de Estampas Dinámica -->
+        <div id="sticker-grid" class="grid grid-cols-4 gap-1.5 overflow-y-auto max-h-[260px] lg:max-h-[340px] p-1">
+          <!-- Se inyectará vía JavaScript -->
+        </div>
+      </div>
+      
+      <!-- Mezcladora de Sonidos Rápida -->
+      <div class="mt-3 bg-indigo-50 rounded-2xl p-2.5 border border-indigo-100">
+        <h4 class="text-[11px] font-black text-indigo-700 uppercase mb-1 flex items-center gap-1">
+          🎵 QUICK SOUND MIXER
+        </h4>
+        <div class="flex gap-1 overflow-x-auto py-1">
+          <button onclick="playOnomatopoeia('cat')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[9px] font-extrabold px-2 py-1 rounded-lg uppercase shadow-sm whitespace-nowrap">Meow!</button>
+          <button onclick="playOnomatopoeia('cow')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[9px] font-extrabold px-2 py-1 rounded-lg uppercase shadow-sm whitespace-nowrap">Moo!</button>
+          <button onclick="playOnomatopoeia('duck')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[9px] font-extrabold px-2 py-1 rounded-lg uppercase shadow-sm whitespace-nowrap">Quack, Quack!</button>
+          <button onclick="playOnomatopoeia('lion')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[9px] font-extrabold px-2 py-1 rounded-lg uppercase shadow-sm whitespace-nowrap">Roar!</button>
+          <button onclick="playOnomatopoeia('pig')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[9px] font-extrabold px-2 py-1 rounded-lg uppercase shadow-sm whitespace-nowrap">Oink, Oink!</button>
+          <button onclick="playOnomatopoeia('bee')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[9px] font-extrabold px-2 py-1 rounded-lg uppercase shadow-sm whitespace-nowrap">Buzzz!</button>
+          <button onclick="playOnomatopoeia('sheep')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[9px] font-extrabold px-2 py-1 rounded-lg uppercase shadow-sm whitespace-nowrap">Baa!</button>
+          <button onclick="playOnomatopoeia('dog')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-[9px] font-extrabold px-2 py-1 rounded-lg uppercase shadow-sm whitespace-nowrap">Woof, Woof!</button>
+        </div>
+      </div>
+    </aside>
 
-                        <!-- Kyle -->
-                        <button onclick="changeCharacter('kyle')" id="char-btn-kyle" class="border-2 border-black bg-white hover:bg-green-50 p-1.5 rounded-none flex flex-col items-center justify-center transition-all shadow-[2px_2px_0px_rgba(0,0,0,1)] relative overflow-hidden">
-                            <svg viewBox="0 0 100 110" class="w-12 h-12 drop-shadow-sm">
-                                <circle cx="50" cy="55" r="30" fill="#ffdcb4" stroke="#000" stroke-width="2.5"/>
-                                <ellipse cx="40" cy="53" rx="9" ry="11" fill="#fff" stroke="#000" stroke-width="2"/>
-                                <ellipse cx="60" cy="53" rx="9" ry="11" fill="#fff" stroke="#000" stroke-width="2"/>
-                                <circle cx="44" cy="54" r="2.5" fill="#000"/>
-                                <circle cx="56" cy="54" r="2.5" fill="#000"/>
-                                <!-- Kyle Green Earflap Hat -->
-                                <path d="M 20 42 C 20 15, 80 15, 80 42 Z" fill="#2ecc71" stroke="#000" stroke-width="2.5"/>
-                                <rect x="14" y="38" width="10" height="25" rx="3" fill="#2ecc71" stroke="#000" stroke-width="2"/>
-                                <rect x="76" y="38" width="10" height="25" rx="3" fill="#2ecc71" stroke="#000" stroke-width="2"/>
-                                <path d="M 23 44 L 77 44 L 70 34 L 30 34 Z" fill="#ff7f27" stroke="#000" stroke-width="2"/>
-                            </svg>
-                            <span class="text-[9px] font-black uppercase mt-1">KYLE</span>
-                            <div id="badge-kyle" class="absolute top-0.5 right-0.5 bg-green-500 border border-black w-2.5 h-2.5 rounded-full hidden"></div>
-                        </button>
+    <!-- CONSOLA DE JUEGO PRINCIPAL (Contenedor Dinámico) -->
+    <main class="lg:col-span-3 bg-white border-4 border-sky-400 rounded-3xl shadow-2xl p-4 flex flex-col justify-between relative min-h-[460px]">
+      <!-- Lienzo para Confeti -->
+      <canvas id="confetti-canvas" class="absolute inset-0 pointer-events-none z-50 rounded-3xl" style="display: none;"></canvas>
 
-                        <!-- Kenny -->
-                        <button onclick="changeCharacter('kenny')" id="char-btn-kenny" class="border-2 border-black bg-white hover:bg-orange-50 p-1.5 rounded-none flex flex-col items-center justify-center transition-all shadow-[2px_2px_0px_rgba(0,0,0,1)] relative overflow-hidden">
-                            <svg viewBox="0 0 100 110" class="w-12 h-12 drop-shadow-sm">
-                                <circle cx="50" cy="55" r="30" fill="#ffdcb4" stroke="#000" stroke-width="2.5"/>
-                                <!-- Kenny Orange Hood wrapping face -->
-                                <circle cx="50" cy="55" r="29" fill="#ff7f27" stroke="#000" stroke-width="2.5" />
-                                <ellipse cx="50" cy="55" rx="18" ry="21" fill="#2d1a10" stroke="#000" stroke-width="2" />
-                                <ellipse cx="50" cy="55" rx="14.5" ry="16.5" fill="#ffdcb4" />
-                                <ellipse cx="44" cy="53" rx="7" ry="9" fill="#fff" stroke="#000" stroke-width="1.8"/>
-                                <ellipse cx="56" cy="53" rx="7" ry="9" fill="#fff" stroke="#000" stroke-width="1.8"/>
-                                <circle cx="44" cy="53" r="2" fill="#000"/>
-                                <circle cx="56" cy="53" r="2" fill="#000"/>
-                            </svg>
-                            <span class="text-[9px] font-black uppercase mt-1">KENNY</span>
-                            <div id="badge-kenny" class="absolute top-0.5 right-0.5 bg-green-500 border border-black w-2.5 h-2.5 rounded-full hidden"></div>
-                        </button>
-                    </div>
-                    <div class="text-center font-extrabold text-sm uppercase tracking-wide border-t-2 border-black pt-1">
-                        Change Character
-                    </div>
-                </div>
+      <!-- 1. PANTALLA DE BIENVENIDA -->
+      <div id="screen-welcome" class="flex-grow flex flex-col justify-around items-center text-center p-1">
+        <div class="space-y-1">
+          <span class="text-5xl animate-bounce inline-block">🏎️🧩🔊✏️</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-sky-500 to-emerald-600">
+            WILDLIFE PLAYGROUND
+          </h2>
+          <p class="text-slate-600 text-xs sm:text-sm font-bold max-w-xl mx-auto leading-tight">
+            Choose an activity below! Race down track roads, solve visual sliding jigsaw puzzles, spell vocabulary words, or match wild habitats!
+          </p>
+        </div>
 
-                <!-- CAMBIO DE LUGAR (Spot Selector) - Dedicado y súper visible -->
-                <div class="bg-[#efe7d3] border-3 border-black p-3 shadow-[4px_4px_0px_black] relative">
-                    <div class="text-xs font-black uppercase text-center mb-2 tracking-wide border-b-2 border-black pb-1">
-                        Change Spot / Cambiar Lugar
-                    </div>
-                    <div class="grid grid-cols-3 gap-1.5">
-                        <button onclick="setSpot('classroom')" class="bg-white border-2 border-black text-[9px] py-1 font-black uppercase hover:bg-amber-100 transition-all shadow-[2px_2px_0px_black]">Aula</button>
-                        <button onclick="setSpot('bus_stop')" class="bg-white border-2 border-black text-[9px] py-1 font-black uppercase hover:bg-amber-100 transition-all shadow-[2px_2px_0px_black]">Parada</button>
-                        <button onclick="setSpot('neighborhood')" class="bg-white border-2 border-black text-[9px] py-1 font-black uppercase hover:bg-amber-100 transition-all shadow-[2px_2px_0px_black]">Calle</button>
-                    </div>
-                </div>
+        <!-- Mapa de Progreso Visual -->
+        <div class="w-full max-w-lg h-28 my-2 relative overflow-hidden bg-gradient-to-tr from-sky-300 via-emerald-200 to-yellow-200 rounded-2xl border-2 border-sky-300 shadow-inner flex items-center justify-around">
+          <div class="text-center bg-white/95 p-1.5 rounded-xl border border-sky-300 shadow">
+            <span class="text-xl">🐯</span>
+            <p class="text-[8px] font-black text-slate-700">SAFARI</p>
+          </div>
+          <div class="text-center bg-white/95 p-1.5 rounded-xl border border-emerald-300 shadow">
+            <span class="text-xl">🐒</span>
+            <p class="text-[8px] font-black text-slate-700">JUNGLE</p>
+          </div>
+          <div class="text-center bg-white/95 p-1.5 rounded-xl border border-blue-300 shadow">
+            <span class="text-xl">🐳</span>
+            <p class="text-[8px] font-black text-slate-700">OCEAN</p>
+          </div>
+          <div class="text-center bg-white/95 p-1.5 rounded-xl border border-yellow-300 shadow">
+            <span class="text-xl">🐷</span>
+            <p class="text-[8px] font-black text-slate-700">FARM</p>
+          </div>
+        </div>
 
-                <!-- Barra de progresso de vocabulário aprendido -->
-                <div class="bg-white border-3 border-black p-3 shadow-[3px_3px_0px_black]">
-                    <div class="w-full bg-gray-200 border-2 border-black h-7 relative">
-                        <div id="progress-fill" class="bg-teal-500 h-full transition-all duration-500" style="width: 33%"></div>
-                        <span id="progress-text" class="absolute inset-0 flex items-center justify-center text-xs font-black text-black">15/45 WORDS LEARNED</span>
-                    </div>
-                </div>
+        <!-- Botonera de Minijuegos -->
+        <div class="w-full grid grid-cols-1 sm:grid-cols-5 gap-2 mt-1">
+          <button onclick="initExplorer()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-black p-2 rounded-2xl shadow-md transition-all text-[11px] flex flex-col items-center justify-center gap-1 group transform hover:-translate-y-0.5 border-b-4 border-emerald-700 active:border-b-0">
+            <span class="text-lg">🔍</span>
+            EXPLORER
+            <span class="text-[7px] text-emerald-100 uppercase tracking-widest">Learn Sounds</span>
+          </button>
+          <button onclick="initRace()" class="bg-sky-500 hover:bg-sky-600 text-white font-black p-2 rounded-2xl shadow-md transition-all text-[11px] flex flex-col items-center justify-center gap-1 group transform hover:-translate-y-0.5 border-b-4 border-sky-700 active:border-b-0">
+            <span class="text-lg">🏎️</span>
+            ANIMAL RACE
+            <span class="text-[7px] text-sky-100 uppercase tracking-widest">Speed Challenge</span>
+          </button>
+          <button onclick="initPuzzle(1)" class="bg-indigo-500 hover:bg-indigo-600 text-white font-black p-2 rounded-2xl shadow-md transition-all text-[11px] flex flex-col items-center justify-center gap-1 group transform hover:-translate-y-0.5 border-b-4 border-indigo-700 active:border-b-0">
+            <span class="text-lg">🧩</span>
+            PUZZLE
+            <span class="text-[7px] text-indigo-100 uppercase tracking-widest">Jigsaw Block</span>
+          </button>
+          <button onclick="initSpelling()" class="bg-amber-500 hover:bg-amber-600 text-white font-black p-2 rounded-2xl shadow-md transition-all text-[11px] flex flex-col items-center justify-center gap-1 group transform hover:-translate-y-0.5 border-b-4 border-amber-700 active:border-b-0">
+            <span class="text-lg">✏️</span>
+            SPELLING BEE
+            <span class="text-[7px] text-amber-100 uppercase tracking-widest">Build Words</span>
+          </button>
+          <button onclick="initHabitats()" class="bg-rose-500 hover:bg-rose-600 text-white font-black p-2 rounded-2xl shadow-md transition-all text-[11px] flex flex-col items-center justify-center gap-1 group transform hover:-translate-y-0.5 border-b-4 border-rose-700 active:border-b-0">
+            <span class="text-lg">🏡</span>
+            HABITATS
+            <span class="text-[7px] text-rose-100 uppercase tracking-widest">Sort Climates</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. PANTALLA: ANIMAL EXPLORER -->
+      <div id="screen-explorer" class="flex-grow flex flex-col justify-between hidden">
+        <!-- Filtros de Categoría -->
+        <div class="flex flex-wrap gap-1 justify-center mb-1">
+          <button onclick="filterExplorer('All')" class="category-btn px-2.5 py-0.5 rounded-full font-black text-[9px] transition-all uppercase tracking-wider bg-sky-500 text-white shadow-md">🌍 All</button>
+          <button onclick="filterExplorer('Safari')" class="category-btn px-2.5 py-0.5 rounded-full font-black text-[9px] transition-all uppercase tracking-wider bg-slate-100 text-slate-600 hover:bg-slate-200">🦁 Safari</button>
+          <button onclick="filterExplorer('Jungle')" class="category-btn px-2.5 py-0.5 rounded-full font-black text-[9px] transition-all uppercase tracking-wider bg-slate-100 text-slate-600 hover:bg-slate-200">🐒 Jungle</button>
+          <button onclick="filterExplorer('Sea')" class="category-btn px-2.5 py-0.5 rounded-full font-black text-[9px] transition-all uppercase tracking-wider bg-slate-100 text-slate-600 hover:bg-slate-200">🐳 Sea</button>
+          <button onclick="filterExplorer('Farm')" class="category-btn px-2.5 py-0.5 rounded-full font-black text-[9px] transition-all uppercase tracking-wider bg-slate-100 text-slate-600 hover:bg-slate-200">🐷 Farm</button>
+        </div>
+
+        <!-- Ficha Principal -->
+        <div class="flex flex-col sm:flex-row items-center justify-around gap-4 py-1">
+          <div class="flex flex-col items-center">
+            <div id="explorer-svg-container" class="w-36 h-36 sm:w-44 sm:h-44 p-3 rounded-3xl border-4 shadow-lg flex items-center justify-center relative transform transition-transform duration-200 hover:scale-[1.02]">
+              <!-- Inyectado dinámicamente -->
             </div>
-        </section>
-
-        <!-- Columna central: Ambiente de South Park com cenário dinâmico mutável -->
-        <section id="spot-container" class="lg:col-span-6 bg-[#df9a65] border-4 border-black relative overflow-hidden flex flex-col justify-between p-3 min-h-[460px] shadow-[6px_6px_0px_rgba(0,0,0,1)] transition-colors duration-500">
-            
-            <!-- Cenário de Fundo (Injetado dinamicamente por JS) -->
-            <div id="spot-background" class="absolute inset-0 pointer-events-none z-0"></div>
-
-            <!-- Balão de fala interativo dentro do cenário -->
-            <div id="sp-speech" class="absolute top-20 left-1/2 -translate-x-1/2 bg-white rounded-xl p-2.5 border-3 border-black max-w-[260px] text-xs font-bold text-black opacity-0 transform translate-y-2 transition-all duration-300 pointer-events-none z-30 shadow-md">
-                <div class="absolute left-1/2 bottom-[-11px] -translate-x-1/2 w-5 h-5 bg-white rotate-45 border-r-3 border-b-3 border-black"></div>
-                <p id="sp-speech-text" class="text-center">"Respeto mi estilo!"</p>
+            <button onclick="interactCurrentExplorer()" class="mt-3 bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white font-extrabold px-6 py-2.5 rounded-2xl shadow-md flex items-center gap-2 text-xs transition-all border-b-4 border-indigo-800 active:border-b-0">
+              <span>🔊 Hear Onomatopoeia</span>
+            </button>
+            <div class="text-center mt-2.5">
+              <h3 id="explorer-name" class="text-2xl sm:text-3xl font-black text-slate-800 tracking-wider uppercase leading-none">---</h3>
+              <span class="inline-block bg-slate-100 text-slate-700 text-[9px] font-black px-2 py-0.5 rounded-full mt-1.5">
+                BABY: <strong id="explorer-baby" class="text-sky-500">---</strong>
+              </span>
             </div>
+          </div>
 
-            <!-- Banner "Avatar: normal" combinando exatamente com o design -->
-            <div class="z-10 self-end bg-[#efe7d3] border-3 border-black px-4 py-1 shadow-[3px_3px_0px_black] text-center min-w-[140px] mt-2 mr-2">
-                <span class="text-[10px] uppercase font-bold text-gray-500 block leading-tight">Avatar:</span>
-                <span id="avatar-label" class="text-sm font-extrabold text-black uppercase">normal</span>
+          <div class="bg-sky-50 rounded-2xl p-3 border border-sky-200 flex-grow max-w-xs text-center sm:text-left self-stretch flex flex-col justify-around">
+            <div>
+              <span class="bg-sky-200 text-sky-800 text-[8px] font-black px-2 py-0.5 rounded-full uppercase">Quick Facts</span>
+              <p id="explorer-fact" class="text-sky-900 text-[11px] font-bold mt-1.5 leading-tight">"---"</p>
             </div>
-
-            <!-- Canvas de espaço de trabalho do personagem -->
-            <div class="w-full flex-grow flex items-end justify-center z-10 relative overflow-hidden" style="height: 310px;">
-                
-                <!-- Suporte da mesa / plataforma de South Park -->
-                <div id="character-platform" class="absolute bottom-0 w-60 h-7 bg-[#9c663c] border-t-3 border-x-3 border-black rounded-t z-0 shadow-inner"></div>
-
-                <!-- Mascote: Toallín (Towelie) PURPLE (#9b59b6) chiquito ao lado, fofo e em estilo desenho animado -->
-                <div id="towelie-pet" class="absolute bottom-6 left-10 w-14 h-20 z-20 transition-all pointer-events-none">
-                    <svg viewBox="0 0 80 120" class="w-full h-full drop-shadow-[2px_2px_0px_rgba(0,0,0,0.2)]">
-                        <!-- Corpo da Toalha (Pintado de Morado/Purple oficial #9b59b6) -->
-                        <rect x="15" y="15" width="50" height="85" rx="5" fill="#9b59b6" stroke="#000" stroke-width="3" />
-                        <!-- Listras Brancas da Toalha Superior -->
-                        <rect x="15" y="24" width="50" height="3.5" fill="#fff" />
-                        <rect x="15" y="31" width="50" height="3.5" fill="#fff" />
-                        <!-- Listras Brancas da Toalha Inferior -->
-                        <rect x="15" y="80" width="50" height="3.5" fill="#fff" />
-                        <rect x="15" y="87" width="50" height="3.5" fill="#fff" />
-                        <!-- Olhos grandes de Toallín -->
-                        <ellipse cx="32" cy="46" rx="9" ry="12" fill="#fff" stroke="#000" stroke-width="2.5" />
-                        <ellipse cx="48" cy="46" rx="9" ry="12" fill="#fff" stroke="#000" stroke-width="2.5" />
-                        <!-- Veias vermelhas de Toallín -->
-                        <path d="M 27 40 Q 30 42 30 38" stroke="#ff7675" stroke-width="1" fill="none" />
-                        <path d="M 53 40 Q 50 42 50 38" stroke="#ff7675" stroke-width="1" fill="none" />
-                        <!-- Pupilas de Toallín -->
-                        <circle cx="34" cy="48" r="3" fill="#000" />
-                        <circle cx="46" cy="48" r="3" fill="#000" />
-                        <!-- Boca rindo -->
-                        <path d="M 35 68 Q 40 73 45 68" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" />
-                        <!-- Bochechas rosadas -->
-                        <circle cx="27" cy="67" r="3" fill="#ff7675" opacity="0.6" />
-                        <circle cx="53" cy="67" r="3" fill="#ff7675" opacity="0.6" />
-                        <!-- Braços fininhos levantados -->
-                        <path d="M 15 58 Q 5 62 8 72" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" />
-                        <path d="M 65 58 Q 75 62 72 72" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" />
-                        <!-- Pernas de traço pretas -->
-                        <path d="M 30 100 L 30 112 L 24 112" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" />
-                        <path d="M 50 100 L 50 112 L 56 112" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" />
-                    </svg>
-                </div>
-
-                <!-- Personagem SVG Mestre de South Park com renderização limpa -->
-                <svg id="southpark-svg" viewBox="0 0 400 480" class="w-full max-w-[245px] h-[340px] drop-shadow-[5px_5px_0px_rgba(0,0,0,0.3)] z-10">
-                    
-                    <!-- 1. Camada trasera de cabelo (Wendy / Kyle) -->
-                    <g id="sp-hair-back"></g>
-
-                    <!-- 2. Camada de pies / zapatos (Posicionada abajo de las piernas) -->
-                    <g id="sp-feet">
-                        <!-- Pie izquierdo -->
-                        <path id="sp-foot-l" d="M 134,420 C 134,400 196,400 196,420 C 196,432 134,432 134,420 Z" fill="#2c3e50" stroke="#000" stroke-width="4" />
-                        <!-- Pie derecho -->
-                        <path id="sp-foot-r" d="M 204,420 C 204,400 266,400 266,420 C 266,432 204,432 204,420 Z" fill="#2c3e50" stroke="#000" stroke-width="4" />
-                    </g>
-                    <g id="layer-shoes"></g>
-
-                    <!-- 3. Camada de calças / pernas -->
-                    <g id="sp-legs">
-                        <path id="sp-leg-l" d="M 144,360 C 134,380 142,420 156,420 L 198,420 C 198,390 192,360 192,360 Z" fill="#2980b9" stroke="#000" stroke-width="4" />
-                        <path id="sp-leg-r" d="M 208,360 C 208,390 202,420 244,420 C 258,420 266,380 256,360 Z" fill="#2980b9" stroke="#000" stroke-width="4" />
-                        <line x1="200" y1="365" x2="200" y2="415" stroke="#000" stroke-width="4" />
-                    </g>
-                    <g id="layer-bottoms"></g>
-
-                    <!-- 4. Camada base do tronco (Forma de pera acolhedora de South Park) -->
-                    <g id="sp-torso">
-                        <path d="M 140,240 C 122,310 128,375 146,375 L 254,375 C 272,375 278,310 260,240 Z" fill="#8d6e63" stroke="#000" stroke-width="4" />
-                    </g>
-                    <g id="layer-tops"></g>
-
-                    <!-- 5. Braços e Mãos/Luvas (Por cima da roupa para sobreposição perfeita) -->
-                    <g id="sp-arms-hands">
-                        <!-- Braço esquerdo -->
-                        <path id="sp-arm-l-border" d="M 148 260 Q 110 290 112 325" stroke="#000" stroke-width="22" stroke-linecap="round" fill="none" />
-                        <path id="sp-arm-l" d="M 148 260 Q 110 290 112 325" stroke="#8d6e63" stroke-width="14" stroke-linecap="round" fill="none" />
-                        <!-- Luva esquerda -->
-                        <circle id="sp-hand-l" cx="112" cy="325" r="16" fill="#e74c3c" stroke="#000" stroke-width="3.5" />
-                        <circle id="sp-thumb-l" cx="120" cy="318" r="6" fill="#e74c3c" stroke="#000" stroke-width="2.5" />
-
-                        <!-- Brazo direito -->
-                        <path id="sp-arm-r-border" d="M 252 260 Q 290 290 288 325" stroke="#000" stroke-width="22" stroke-linecap="round" fill="none" />
-                        <path id="sp-arm-r" d="M 252 260 Q 290 290 288 325" stroke="#8d6e63" stroke-width="14" stroke-linecap="round" fill="none" />
-                        <!-- Luva direita -->
-                        <circle id="sp-hand-r" cx="288" cy="325" r="16" fill="#e74c3c" stroke="#000" stroke-width="3.5" />
-                        <circle id="sp-thumb-r" cx="280" cy="318" r="6" fill="#e74c3c" stroke="#000" stroke-width="2.5" />
-                    </g>
-
-                    <!-- 6. Cabeça clássica redonda e ojos juntos -->
-                    <g id="sp-head"></g>
-
-                    <!-- 7. Camada frontal de cabelo / Chapéus / Boina -->
-                    <g id="sp-hair-front"></g>
-                    <g id="layer-accessories"></g>
-                </svg>
+            <div class="mt-2 border-t border-sky-200 pt-2 flex items-center justify-between text-[11px]">
+              <span class="font-black text-sky-800 uppercase">Habitat:</span>
+              <span id="explorer-habitat" class="font-black text-sky-600 uppercase">---</span>
             </div>
+          </div>
+        </div>
 
-            <!-- Alerta flutuante discreto ao equipar roupas -->
-            <div id="sp-toast" class="absolute bottom-3 left-1/2 -translate-x-1/2 bg-yellow-400 border-3 border-black px-4 py-2 rounded-none shadow-md text-xs font-bold uppercase tracking-wider text-black hidden z-20 transition-all duration-300">
-                Item Equipped!
+        <!-- Botones navegación -->
+        <div class="flex justify-between items-center gap-3 mt-2 border-t pt-2">
+          <button onclick="navigateExplorer(-1)" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-black py-1.5 px-3.5 rounded-xl text-xs transition-all flex items-center gap-1 border-b-2 border-slate-300 active:border-b-0">◀ Prev</button>
+          <button onclick="changeScreen('welcome')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-black py-1.5 px-3.5 rounded-xl text-xs transition-all border-b-2 border-rose-300 active:border-b-0">🏠 Home</button>
+          <button onclick="navigateExplorer(1)" class="bg-sky-500 hover:bg-sky-600 text-white font-black py-1.5 px-3.5 rounded-xl text-xs transition-all shadow-md border-b-2 border-sky-700 active:border-b-0">Next ▶</button>
+        </div>
+      </div>
+
+      <!-- 3. PANTALLA: CARRERA DE ANIMALES -->
+      <div id="screen-race" class="flex-grow flex flex-col justify-between hidden">
+        <!-- Pistas -->
+        <div class="bg-slate-900/95 p-3 rounded-2xl border-4 border-slate-700 relative overflow-hidden my-1 shadow-inner">
+          <div class="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:16px_16px] opacity-25"></div>
+          
+          <div class="flex items-center gap-3 relative z-10 border-b-2 border-dashed border-slate-600 pb-2">
+            <span class="text-xs font-black text-emerald-400 w-12 tracking-wide">YOU:</span>
+            <div class="flex-grow bg-slate-800 h-8 rounded-full relative">
+              <div class="absolute right-0 top-0 bottom-0 w-2 bg-gradient-to-b from-yellow-300 to-yellow-500 rounded-r-full"></div>
+              <div id="player-racer" class="absolute transition-all duration-500 ease-out text-2xl" style="left: calc(0% - 16px); transform: translateY(1px);">🏎️💨</div>
             </div>
-        </section>
+          </div>
 
-        <!-- Lado direito: Panel de colores con crayones de cera -->
-        <section class="lg:col-span-3 flex flex-col justify-between gap-4">
-            <div class="paper-card rounded-none p-4 flex-grow flex flex-col justify-between">
-                <div>
-                    <!-- Recipiente de colores de giz de cera combinando com o layout de referência -->
-                    <div class="bg-white border-3 border-black p-4 shadow-[4px_4px_0px_black] relative">
-                        <div class="text-center font-extrabold text-lg uppercase tracking-wider border-b-2 border-black pb-2 mb-4">
-                            Color
-                        </div>
-                        
-                        <!-- Grade de giz de cera -->
-                        <div id="crayons-container" class="grid grid-cols-4 gap-2">
-                            <!-- Giz de cera renderizados aqui de forma dinâmica -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Indicador de categoria ativa para colorir -->
-                <div class="bg-[#efe7d3] border-3 border-black p-3 text-center mt-4 shadow-[3px_3px_0px_black]">
-                    <span class="text-[10px] uppercase font-bold text-gray-500 block leading-tight">Focus:</span>
-                    <span id="focused-category" class="text-xs font-black text-black uppercase">Tops (Camisas)</span>
-                </div>
+          <div class="flex items-center gap-3 relative z-10 pt-2">
+            <span class="text-xs font-black text-rose-400 w-12 tracking-wide">RIVAL:</span>
+            <div class="flex-grow bg-slate-800 h-8 rounded-full relative">
+              <div class="absolute right-0 top-0 bottom-0 w-2 bg-gradient-to-b from-yellow-300 to-yellow-500 rounded-r-full"></div>
+              <div id="rival-racer" class="absolute transition-all duration-1000 ease-out text-2xl" style="left: calc(0% - 16px); transform: translateY(1px);">🐢💨</div>
             </div>
-        </section>
+          </div>
+        </div>
+
+        <!-- Preguntas / Opciones -->
+        <div id="race-gameplay" class="space-y-1 text-center">
+          <h3 class="text-base sm:text-lg font-black text-slate-800">What is the correct English name of this animal?</h3>
+          <div class="flex justify-center py-1">
+            <div id="race-svg-container" class="w-24 h-24 p-2 bg-slate-50 border-2 border-slate-200 rounded-2xl flex items-center justify-center">
+              <!-- SVG dinámico -->
+            </div>
+          </div>
+          <div class="flex justify-center">
+            <button id="race-sound-btn" class="bg-sky-100 hover:bg-sky-200 active:scale-95 text-sky-800 font-extrabold px-4 py-1.5 rounded-xl text-xs flex items-center gap-2 shadow-sm border border-sky-300 transition-all mb-2">
+              <span>🔊 Listen to Onomatopoeia</span>
+            </button>
+          </div>
+          <div id="race-options-grid" class="grid grid-cols-2 gap-2 max-w-md mx-auto">
+            <!-- Botones inyectados dinámicamente -->
+          </div>
+        </div>
+
+        <!-- Pantalla Final de la Carrera -->
+        <div id="race-finished-panel" class="bg-amber-50 p-4 rounded-3xl border-4 border-yellow-400 text-center max-w-sm mx-auto shadow-lg animate-bounce hidden">
+          <span id="race-icon" class="text-5xl">🏆</span>
+          <h3 id="race-title" class="text-xl font-black text-slate-800 mt-2">Congratulations!</h3>
+          <p id="race-feedback" class="text-xs font-bold text-slate-600 mt-1">Feedback...</p>
+          <button onclick="restartRace()" class="mt-3 bg-yellow-400 hover:bg-yellow-500 text-yellow-950 font-black py-2 px-6 rounded-xl text-xs shadow-md border-b-2 border-yellow-600 active:border-b-0">
+            Play Again ↺
+          </button>
+        </div>
+
+        <div class="flex justify-between items-center gap-3 mt-2 border-t pt-2">
+          <button onclick="changeScreen('welcome')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-black py-1.5 px-4 rounded-xl text-xs border-b-2 border-rose-300 active:border-b-0">🏠 Exit Track</button>
+        </div>
+      </div>
+
+      <!-- 4. PANTALLA: ROMPECABEZAS MULTINIVEL -->
+      <div id="screen-puzzle" class="flex-grow flex flex-col justify-between hidden">
+        <div class="text-center mb-1">
+          <span class="bg-indigo-100 text-indigo-800 font-black text-[9px] px-3 py-0.5 rounded-full uppercase tracking-wider">Animal Jigsaw Adventure! 🧩</span>
+          <div class="flex justify-center gap-2 mt-1.5">
+            <button id="lvl-btn-1" onclick="initPuzzle(1)" class="px-2.5 py-1 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all border-b-2 bg-indigo-600 text-white">🟢 Easy</button>
+            <button id="lvl-btn-2" onclick="initPuzzle(2)" class="px-2.5 py-1 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all border-b-2 bg-indigo-50 text-indigo-700 border-indigo-200">🟡 Medium</button>
+            <button id="lvl-btn-3" onclick="initPuzzle(3)" class="px-2.5 py-1 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all border-b-2 bg-indigo-50 text-indigo-700 border-indigo-200">🔴 Hard</button>
+          </div>
+        </div>
+
+        <div class="flex justify-center py-1">
+          <div id="puzzle-grid" class="grid bg-slate-100 p-2 rounded-3xl border-4 border-indigo-200 shadow-lg relative overflow-hidden w-64 h-64 sm:w-72 sm:h-72">
+            <!-- Piezas inyectadas de forma dinámica -->
+          </div>
+        </div>
+
+        <div class="flex justify-center text-center">
+          <div id="puzzle-completion-card" class="bg-emerald-50 p-2 rounded-2xl border border-emerald-300 max-w-sm shadow hidden">
+            <p id="puzzle-success-text" class="text-xs font-black text-emerald-800 uppercase leading-snug">Awesome!</p>
+            <div class="flex justify-center gap-2 mt-2">
+              <button id="puzzle-pronounce-btn" class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold px-3 py-1.5 rounded-xl text-[10px] flex items-center gap-1.5 shadow-md border-b-2 border-emerald-700 active:border-b-0">🔊 Pronounce</button>
+              <button id="puzzle-next-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-3 py-1.5 rounded-xl text-[10px] flex items-center gap-1.5 shadow-md border-b-2 border-indigo-800 active:border-b-0">Next Level ➔</button>
+            </div>
+          </div>
+          <span id="puzzle-guide-text" class="text-[9px] text-slate-400 font-extrabold tracking-wide">Complete the picture to hear its English name and unlock more stars!</span>
+        </div>
+
+        <div class="flex justify-between items-center gap-3 mt-2 border-t pt-2">
+          <button onclick="changeScreen('welcome')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-black py-1.5 px-4 rounded-xl text-xs border-b-2 border-rose-300 active:border-b-0">🏠 Leave Puzzle</button>
+          <button onclick="reshufflePuzzle()" class="bg-indigo-500 hover:bg-indigo-600 text-white font-black py-1.5 px-4 rounded-xl text-xs shadow-md border-b-2 border-indigo-700 active:border-b-0">Shuffle Piece ↺</button>
+        </div>
+      </div>
+
+      <!-- 5. PANTALLA: DELETREO DE PALABRAS -->
+      <div id="screen-spelling" class="flex-grow flex flex-col justify-between hidden">
+        <div class="text-center mb-1">
+          <span class="bg-amber-100 text-amber-800 font-black text-[9px] px-3 py-0.5 rounded-full uppercase tracking-wider">SPELLING BEE CHALLENGE! ✏️</span>
+          <h3 class="text-sm sm:text-base font-black text-slate-800 mt-1">Unscramble the letters to spell the animal's name correctly!</h3>
+        </div>
+
+        <div class="flex items-center justify-center gap-3 my-2">
+          <div id="spelling-svg-container" class="w-20 h-20 bg-slate-50 border-2 border-slate-200 rounded-2xl p-1 relative flex items-center justify-center">
+            <!-- SVG dinámico -->
+          </div>
+          <div class="text-left">
+            <p class="text-[10px] uppercase font-black text-slate-400">Baby Animal:</p>
+            <p id="spelling-baby-name" class="text-xs font-black text-amber-700">---</p>
+          </div>
+        </div>
+
+        <div class="flex justify-center">
+          <button id="spelling-sound-btn" class="bg-amber-400 hover:bg-amber-500 active:scale-95 text-amber-950 font-black py-1 px-3 rounded-lg text-[10px] border border-white shadow-sm flex items-center gap-1.5">
+            <span>🔊 Hear Onomatopoeia</span>
+          </button>
+        </div>
+
+        <!-- Palabra que se va construyendo -->
+        <div id="spelling-built-word" class="flex justify-center items-center gap-1.5 py-2 px-4 bg-amber-50 rounded-2xl border-2 border-amber-200 max-w-sm mx-auto w-full min-h-[48px] mt-2">
+          <!-- Letras agregadas -->
+        </div>
+
+        <div id="spelling-feedback" class="p-2 rounded-xl text-center font-extrabold text-[11px] my-1 max-w-sm mx-auto w-full hidden"></div>
+
+        <!-- Teclado de Letras Revueltas -->
+        <div id="spelling-bubbles" class="flex flex-wrap gap-2 justify-center my-2">
+          <!-- Botones inyectados -->
+        </div>
+
+        <div class="flex justify-between items-center gap-3 mt-2 border-t pt-2">
+          <button onclick="changeScreen('welcome')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-black py-1.5 px-3">🏠 Menu</button>
+          <button onclick="resetSpellingWord()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-black py-1.5 px-3 rounded-xl text-xs border border-slate-300">🔄 Reset</button>
+          <button onclick="initSpelling()" class="bg-amber-500 hover:bg-amber-600 text-white font-black py-1.5 px-4 rounded-xl text-xs border-b-2 border-amber-700 active:border-b-0">Next Word ➔</button>
+        </div>
+      </div>
+
+      <!-- 6. PANTALLA: CLASIFICADOR DE HÁBITATS -->
+      <div id="screen-habitats" class="flex-grow flex flex-col justify-between hidden">
+        <div class="text-center mb-1">
+          <span class="bg-rose-100 text-rose-800 font-black text-[9px] px-3 py-0.5 rounded-full uppercase tracking-wider">Habitat Classifier! 🏡</span>
+          <h3 class="text-sm sm:text-base font-black text-slate-800 mt-1">Which climate/habitat is home for this animal?</h3>
+        </div>
+
+        <div class="flex flex-col items-center my-2">
+          <div id="habitat-svg-container" class="w-24 h-24 p-2 bg-rose-50 border-4 border-rose-300 rounded-3xl shadow-md flex items-center justify-center relative">
+            <!-- SVG dinámico -->
+          </div>
+          <button id="habitat-sound-btn" class="mt-2 bg-rose-100 hover:bg-rose-200 active:scale-95 text-rose-800 font-black px-4 py-1 rounded-xl text-[10px] border border-rose-300 flex items-center gap-1.5">
+            <span>🔊 Listen to Onomatopoeia</span>
+          </button>
+        </div>
+
+        <div id="habitat-feedback" class="p-2 rounded-xl text-center font-extrabold text-[11px] mb-1.5 max-w-sm mx-auto w-full hidden"></div>
+
+        <div class="grid grid-cols-2 gap-2 max-w-md mx-auto w-full my-1">
+          <button onclick="selectHabitat('Safari')" class="habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 border-yellow-400 bg-yellow-50 text-yellow-800 hover:bg-yellow-100">
+            <span class="text-base">🦁</span><span>SAFARI</span>
+          </button>
+          <button onclick="selectHabitat('Jungle')" class="habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 border-emerald-400 bg-emerald-50 text-emerald-800 hover:bg-emerald-100">
+            <span class="text-base">🐒</span><span>JUNGLE</span>
+          </button>
+          <button onclick="selectHabitat('Sea')" class="habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 border-blue-400 bg-blue-50 text-blue-800 hover:bg-blue-100">
+            <span class="text-base">🐳</span><span>SEA</span>
+          </button>
+          <button onclick="selectHabitat('Farm')" class="habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 border-pink-400 bg-pink-50 text-pink-800 hover:bg-pink-100">
+            <span class="text-base">🐷</span><span>FARM</span>
+          </button>
+        </div>
+
+        <div class="flex justify-between items-center gap-3 mt-2 border-t pt-2">
+          <button onclick="changeScreen('welcome')" class="bg-rose-100 hover:bg-rose-200 text-rose-700 font-black py-1.5 px-3 rounded-xl text-xs">🏠 Menu</button>
+          <button onclick="initHabitats()" class="bg-rose-500 hover:bg-rose-600 text-white font-black py-1.5 px-4 rounded-xl text-xs border-b-2 border-rose-700 active:border-b-0">Next Animal ➔</button>
+        </div>
+      </div>
     </main>
 
-    <!-- Espaço de trabalho inferior: Os quatro painéis de grade de papelão -->
-    <section class="max-w-7xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+  </div>
+
+  <!-- CONSEJOS EN EL PIE DE PÁGINA -->
+  <footer class="max-w-6xl w-full mx-auto text-center mt-3 bg-amber-50/80 border border-amber-200 rounded-2xl p-2">
+    <p class="text-[10px] font-black text-amber-800 uppercase tracking-wider animate-pulse">
+      💡 PRO WILDLIFE TIP: Win Star medals in puzzles and race courses to raise your Ranger score and unlock more sticker badges! 🗺️
+    </p>
+  </footer>
+
+  <!-- SCRIPT CON LA BASE DE DATOS Y LÓGICA DE JUEGOS COMPLETA -->
+  <script>
+    // --- BASE DE DATOS DE ANIMALES EN SVG ---
+    const ANIMAL_DATABASE = [
+      {
+        id: 'lion',
+        name: 'Lion',
+        category: 'Safari',
+        babyName: 'Cub',
+        fact: 'Lions live in family groups called prides!',
+        soundType: 'roar',
+        onomatopoeia: 'Roar!',
+        color: '#F59E0B',
+        bgColor: 'bg-amber-100',
+        borderColor: 'border-amber-400',
+        textColor: 'text-amber-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FBBF24" /><path d="M 50 12 C 30 12 12 30 12 50 C 12 70 30 88 50 88 C 70 88 88 70 88 50 C 88 30 70 12 50 12 Z" fill="#D97706" /><circle cx="50" cy="52" r="28" fill="#F59E0B" /><circle cx="32" cy="30" r="8" fill="#D97706" /><circle cx="32" cy="30" r="5" fill="#FBBF24" /><circle cx="68" cy="30" r="8" fill="#D97706" /><circle cx="68" cy="30" r="5" fill="#FBBF24" /><circle cx="40" cy="45" r="4" fill="#1F2937" /><circle cx="60" cy="45" r="4" fill="#1F2937" /><circle cx="38" cy="43" r="1.5" fill="#FFFFFF" /><circle cx="58" cy="43" r="1.5" fill="#FFFFFF" /><circle cx="36" cy="54" r="3" fill="#FCA5A5" opacity="0.6" /><circle cx="64" cy="54" r="3" fill="#FCA5A5" opacity="0.6" /><ellipse cx="50" cy="56" rx="8" ry="6" fill="#FEF3C7" /><polygon points="50,54 46,50 54,50" fill="#1F2937" /><path d="M 47 57 Q 50 61 53 57" stroke="#1F2937" strokeWidth="2" strokeLinecap="round" fill="none" /></svg>`
+      },
+      {
+        id: 'elephant',
+        name: 'Elephant',
+        category: 'Safari',
+        babyName: 'Calf',
+        fact: 'Elephants communicate using low-frequency rumbles!',
+        soundType: 'trumpet',
+        onomatopoeia: 'Pawooo!',
+        color: '#9CA3AF',
+        bgColor: 'bg-gray-100',
+        borderColor: 'border-gray-400',
+        textColor: 'text-gray-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#9CA3AF" /><ellipse cx="22" cy="45" rx="14" ry="20" fill="#7B808A" /><ellipse cx="22" cy="45" rx="9" ry="14" fill="#FCA5A5" opacity="0.5" /><ellipse cx="78" cy="45" rx="14" ry="20" fill="#7B808A" /><ellipse cx="78" cy="45" rx="9" ry="14" fill="#FCA5A5" opacity="0.5" /><ellipse cx="50" cy="48" rx="20" ry="18" fill="#9CA3AF" /><circle cx="42" cy="42" r="3.5" fill="#1F2937" /><circle cx="58" cy="42" r="3.5" fill="#1F2937" /><circle cx="40" cy="40" r="1.2" fill="#FFFFFF" /><circle cx="56" cy="40" r="1.2" fill="#FFFFFF" /><path d="M 50 50 Q 50 72 42 74 Q 38 74 38 70 Q 38 67 43 67" stroke="#9CA3AF" strokeWidth="9" fill="none" strokeLinecap="round" /><path d="M 42 53 Q 40 58 35 56" stroke="#FFFFFF" strokeWidth="3.5" fill="none" strokeLinecap="round" /><path d="M 58 53 Q 60 58 65 56" stroke="#FFFFFF" strokeWidth="3.5" fill="none" strokeLinecap="round" /></svg>`
+      },
+      {
+        id: 'frog',
+        name: 'Frog',
+        category: 'Jungle',
+        babyName: 'Tadpole',
+        fact: 'Frogs drink water through their special skin!',
+        soundType: 'croak',
+        onomatopoeia: 'Ribbit, Ribbit!',
+        color: '#10B981',
+        bgColor: 'bg-emerald-100',
+        borderColor: 'border-emerald-400',
+        textColor: 'text-emerald-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#34D399" /><circle cx="36" cy="30" r="11" fill="#34D399" /><circle cx="36" cy="30" r="8" fill="#FFFFFF" /><circle cx="36" cy="30" r="4" fill="#111827" /><circle cx="38" cy="28" r="1.5" fill="#FFFFFF" /><circle cx="64" cy="30" r="11" fill="#34D399" /><circle cx="64" cy="30" r="8" fill="#FFFFFF" /><circle cx="64" cy="30" r="4" fill="#111827" /><circle cx="66" cy="28" r="1.5" fill="#FFFFFF" /><ellipse cx="50" cy="56" rx="26" ry="20" fill="#10B981" /><ellipse cx="50" cy="58" rx="18" ry="14" fill="#A7F3D0" /><path d="M 36 54 Q 50 68 64 54" stroke="#065F46" strokeWidth="3.5" strokeLinecap="round" fill="none" /><circle cx="30" cy="50" r="3.5" fill="#F472B6" opacity="0.7" /><circle cx="70" cy="50" r="3.5" fill="#F472B6" opacity="0.7" /></svg>`
+      },
+      {
+        id: 'penguin',
+        name: 'Penguin',
+        category: 'Sea',
+        babyName: 'Chick',
+        fact: 'Penguins can stay underwater for up to 20 minutes!',
+        soundType: 'chirp',
+        onomatopoeia: 'Honk, Honk!',
+        color: '#3B82F6',
+        bgColor: 'bg-blue-100',
+        borderColor: 'border-blue-400',
+        textColor: 'text-blue-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#1E2937" /><ellipse cx="50" cy="54" rx="20" ry="24" fill="#FFFFFF" /><circle cx="40" cy="36" r="3.5" fill="#1F2937" /><circle cx="60" cy="36" r="3.5" fill="#1F2937" /><circle cx="39" cy="34" r="1" fill="#FFFFFF" /><circle cx="59" cy="34" r="1" fill="#FFFFFF" /><polygon points="50,39 44,45 56,45" fill="#F59E0B" /><circle cx="34" cy="42" r="2.5" fill="#FCA5A5" opacity="0.6" /><circle cx="66" cy="42" r="2.5" fill="#FCA5A5" opacity="0.6" /><path d="M 22 45 Q 12 55 18 65 Q 26 55 24 45" fill="#111827" /><path d="M 78 45 Q 88 55 82 65 Q 74 55 76 45" fill="#111827" /><ellipse cx="40" cy="78" rx="6" ry="3.5" fill="#F59E0B" /><ellipse cx="60" cy="78" rx="6" ry="3.5" fill="#F59E0B" /></svg>`
+      },
+      {
+        id: 'monkey',
+        name: 'Monkey',
+        category: 'Jungle',
+        babyName: 'Infant',
+        fact: 'Monkeys can understand basic patterns and numbers!',
+        soundType: 'screech',
+        onomatopoeia: 'Oo oo aa aa!',
+        color: '#8B5CF6',
+        bgColor: 'bg-purple-100',
+        borderColor: 'border-purple-400',
+        textColor: 'text-purple-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#78350F" /><circle cx="20" cy="46" r="9" fill="#78350F" /><circle cx="20" cy="46" r="5" fill="#FDBA74" /><circle cx="80" cy="46" r="9" fill="#78350F" /><circle cx="80" cy="46" r="5" fill="#FDBA74" /><path d="M 50 28 C 40 28 32 36 32 46 C 32 54 38 62 50 62 C 62 62 68 54 68 46 C 68 36 60 28 50 28 Z" fill="#FDBA74" /><circle cx="42" cy="38" r="8" fill="#FDBA74" /><circle cx="58" cy="38" r="8" fill="#FDBA74" /><circle cx="42" cy="40" r="3" fill="#1F2937" /><circle cx="58" cy="40" r="3" fill="#1F2937" /><circle cx="41" cy="38" r="1" fill="#FFFFFF" /><circle cx="57" cy="38" r="1" fill="#FFFFFF" /><circle cx="50" cy="48" r="2" fill="#78350F" /><path d="M 42 51 Q 50 58 58 51" stroke="#78350F" strokeWidth="2.5" strokeLinecap="round" fill="none" /></svg>`
+      },
+      {
+        id: 'panda',
+        name: 'Panda',
+        category: 'Jungle',
+        babyName: 'Cub',
+        fact: 'Newborn pandas are smaller than a stick of butter!',
+        soundType: 'growl',
+        onomatopoeia: 'Grrr!',
+        color: '#374151',
+        bgColor: 'bg-stone-100',
+        borderColor: 'border-stone-400',
+        textColor: 'text-stone-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FFFFFF" stroke="#E5E7EB" strokeWidth="2" /><circle cx="25" cy="25" r="9.5" fill="#1F2937" /><circle cx="75" cy="25" r="9.5" fill="#1F2937" /><ellipse cx="38" cy="46" rx="7" ry="10" transform="rotate(-15 38 46)" fill="#1F2937" /><ellipse cx="62" cy="46" rx="7" ry="10" transform="rotate(15 62 46)" fill="#1F2937" /><circle cx="38" cy="44" r="3.5" fill="#FFFFFF" /><circle cx="62" cy="44" r="3.5" fill="#FFFFFF" /><circle cx="38" cy="44" r="2" fill="#111827" /><circle cx="62" cy="44" r="2" fill="#111827" /><circle cx="39" cy="43" r="0.8" fill="#FFFFFF" /><circle cx="63" cy="43" r="0.8" fill="#FFFFFF" /><ellipse cx="50" cy="55" rx="5" ry="3.5" fill="#1F2937" /><path d="M 45 59 Q 50 63 55 59" stroke="#1F2937" strokeWidth="2" strokeLinecap="round" fill="none" /><circle cx="28" cy="56" r="3" fill="#F472B6" opacity="0.5" /><circle cx="72" cy="56" r="3" fill="#F472B6" opacity="0.5" /></svg>`
+      },
+      {
+        id: 'bee',
+        name: 'Bee',
+        category: 'Farm',
+        babyName: 'Larva',
+        fact: 'Bees carry pollen on their hairy legs back to the hive!',
+        soundType: 'buzz',
+        onomatopoeia: 'Buzzz!',
+        color: '#FBBF24',
+        bgColor: 'bg-yellow-50',
+        borderColor: 'border-yellow-400',
+        textColor: 'text-yellow-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FBBF24" /><ellipse cx="35" cy="24" rx="10" ry="16" transform="rotate(-30 35 24)" fill="#E0F2FE" fillOpacity="0.75" stroke="#38BDF8" strokeWidth="1.5" /><ellipse cx="65" cy="24" rx="10" ry="16" transform="rotate(30 65 24)" fill="#E0F2FE" fillOpacity="0.75" stroke="#38BDF8" strokeWidth="1.5" /><path d="M 22 42 Q 50 38 78 42 L 78 48 Q 50 44 22 48 Z" fill="#1F2937" /><path d="M 16 56 Q 50 52 84 56 L 82 62 Q 50 58 18 62 Z" fill="#1F2937" /><path d="M 42 22 Q 38 14 34 16" stroke="#1F2937" strokeWidth="2" fill="none" strokeLinecap="round" /><path d="M 58 22 Q 62 14 66 16" stroke="#1F2937" strokeWidth="2" fill="none" strokeLinecap="round" /><circle cx="34" cy="16" r="2" fill="#1F2937" /><circle cx="66" cy="16" r="2" fill="#1F2937" /><circle cx="38" cy="33" r="4.5" fill="#111827" /><circle cx="62" cy="33" r="4.5" fill="#111827" /><circle cx="36" cy="31" r="1.5" fill="#FFFFFF" /><circle cx="60" cy="31" r="1.5" fill="#FFFFFF" /><path d="M 46 38 Q 50 42 54 38" stroke="#111827" strokeWidth="2.5" strokeLinecap="round" fill="none" /><polygon points="50,91 46,81 54,81" fill="#1F2937" /></svg>`
+      },
+      {
+        id: 'pig',
+        name: 'Pig',
+        category: 'Farm',
+        babyName: 'Piglet',
+        fact: 'Pigs are highly social and build cozy nests to sleep!',
+        soundType: 'oink',
+        onomatopoeia: 'Oink, Oink!',
+        color: '#F472B6',
+        bgColor: 'bg-pink-100',
+        borderColor: 'border-pink-400',
+        textColor: 'text-pink-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FBCFE8" /><polygon points="22,22 14,38 32,32" fill="#F472B6" /><polygon points="78,22 86,38 68,32" fill="#F472B6" /><circle cx="38" cy="40" r="3.5" fill="#1F2937" /><circle cx="62" cy="40" r="3.5" fill="#1F2937" /><circle cx="36" cy="38" r="1" fill="#FFFFFF" /><circle cx="60" cy="38" r="1" fill="#FFFFFF" /><ellipse cx="50" cy="55" rx="12" ry="9" fill="#F472B6" /><circle cx="46" cy="55" r="2.5" fill="#BE185D" /><circle cx="54" cy="55" r="2.5" fill="#BE185D" /><path d="M 44 68 Q 50 72 56 68" stroke="#BE185D" strokeWidth="2" strokeLinecap="round" fill="none" /><circle cx="28" cy="50" r="4" fill="#F43F5E" opacity="0.3" /><circle cx="72" cy="50" r="4" fill="#F43F5E" opacity="0.3" /></svg>`
+      },
+      {
+        id: 'shark',
+        name: 'Shark',
+        category: 'Sea',
+        babyName: 'Pup',
+        fact: 'Sharks have multiple rows of teeth that constantly regrow!',
+        soundType: 'splash',
+        onomatopoeia: 'Splash!',
+        color: '#06B6D4',
+        bgColor: 'bg-cyan-100',
+        borderColor: 'border-cyan-400',
+        textColor: 'text-cyan-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#22D3EE" /><path d="M 50 20 Q 35 5 28 15 Q 38 28 50 32 Z" fill="#06B6D4" transform="rotate(-30 50 20)" /><ellipse cx="50" cy="56" rx="26" ry="18" fill="#06B6D4" /><ellipse cx="50" cy="62" rx="22" ry="12" fill="#F0FDFA" /><circle cx="62" cy="48" r="3.5" fill="#111827" /><circle cx="60" cy="46" r="1" fill="#FFFFFF" /><path d="M 48 58 Q 58 66 68 56" stroke="#111827" strokeWidth="2" strokeLinecap="round" fill="none" /><polygon points="54,59 56,63 58,59" fill="#FFFFFF" /><polygon points="59,60 61,64 63,60" fill="#FFFFFF" /><path d="M 36 48 Q 33 53 36 58" stroke="#0891B2" strokeWidth="2" strokeLinecap="round" fill="none" /><path d="M 41 49 Q 38 53 41 57" stroke="#0891B2" strokeWidth="2" strokeLinecap="round" fill="none" /></svg>`
+      },
+      {
+        id: 'fox',
+        name: 'Fox',
+        category: 'Jungle',
+        babyName: 'Kit',
+        fact: 'Foxes can run up to 30 miles per hour!',
+        soundType: 'bark',
+        onomatopoeia: 'Woof, Woof!',
+        color: '#F97316',
+        bgColor: 'bg-orange-100',
+        borderColor: 'border-orange-400',
+        textColor: 'text-orange-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FB923C" /><polygon points="20,20 16,42 36,34" fill="#EA580C" /><polygon points="24,24 20,38 32,32" fill="#FDF4E3" /><polygon points="80,20 84,42 64,34" fill="#EA580C" /><polygon points="76,24 80,38 68,32" fill="#FDF4E3" /><ellipse cx="32" cy="60" rx="14" ry="12" fill="#FDF4E3" /><ellipse cx="68" cy="60" rx="14" ry="12" fill="#FDF4E3" /><polygon points="50,70 30,46 70,46" fill="#FB923C" /><ellipse cx="38" cy="46" rx="4.5" ry="3.5" fill="#1F2937" /><ellipse cx="62" cy="46" rx="4.5" ry="3.5" fill="#1F2937" /><circle cx="37" cy="45" r="1.2" fill="#FFFFFF" /><circle cx="61" cy="45" r="1.2" fill="#FFFFFF" /><circle cx="50" cy="68" r="3.5" fill="#1F2937" /></svg>`
+      },
+      {
+        id: 'koala',
+        name: 'Koala',
+        category: 'Jungle',
+        babyName: 'Joey',
+        fact: 'Koalas have unique fingerprints just like humans!',
+        soundType: 'grunt',
+        onomatopoeia: 'Snort!',
+        color: '#9CA3AF',
+        bgColor: 'bg-neutral-100',
+        borderColor: 'border-neutral-400',
+        textColor: 'text-neutral-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#9CA3AF" /><circle cx="20" cy="36" r="14" fill="#9CA3AF" /><circle cx="20" cy="36" r="9" fill="#F3F4F6" /><circle cx="80" cy="36" r="14" fill="#9CA3AF" /><circle cx="80" cy="36" r="9" fill="#F3F4F6" /><path d="M 12 24 L 20 28" stroke="#D1D5DB" strokeWidth="2" /><path d="M 88 24 L 80 28" stroke="#D1D5DB" strokeWidth="2" /><circle cx="38" cy="48" r="3.5" fill="#111827" /><circle cx="62" cy="48" r="3.5" fill="#111827" /><circle cx="36" cy="46" r="1" fill="#FFFFFF" /><circle cx="60" cy="46" r="1" fill="#FFFFFF" /><ellipse cx="50" cy="54" rx="7.5" ry="11" fill="#1F2937" /><path d="M 46 68 Q 50 71 54 68" stroke="#111827" strokeWidth="1.5" strokeLinecap="round" fill="none" /><circle cx="31" cy="56" r="3" fill="#FCA5A5" opacity="0.5" /><circle cx="69" cy="56" r="3" fill="#FCA5A5" opacity="0.5" /></svg>`
+      },
+      {
+        id: 'owl',
+        name: 'Owl',
+        category: 'Farm',
+        babyName: 'Owlet',
+        fact: 'Owl feathers are super soft to allow silent flight!',
+        soundType: 'hoot',
+        onomatopoeia: 'Hoot, Hoot!',
+        color: '#D97706',
+        bgColor: 'bg-amber-50',
+        borderColor: 'border-amber-500',
+        textColor: 'text-amber-900',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#B45309" /><polygon points="22,25 14,12 34,22" fill="#78350F" /><polygon points="78,25 86,12 66,22" fill="#78350F" /><circle cx="36" cy="44" r="11" fill="#FBBF24" /><circle cx="36" cy="44" r="8" fill="#FFFFFF" /><circle cx="36" cy="44" r="4.5" fill="#1F2937" /><circle cx="38" cy="42" r="1.5" fill="#FFFFFF" /><circle cx="64" cy="44" r="11" fill="#FBBF24" /><circle cx="64" cy="44" r="8" fill="#FFFFFF" /><circle cx="64" cy="44" r="4.5" fill="#1F2937" /><circle cx="66" cy="42" r="1.5" fill="#FFFFFF" /><polygon points="50,48 46,56 54,56" fill="#D97706" /><ellipse cx="50" cy="68" rx="18" ry="12" fill="#F59E0B" /><path d="M 44 65 L 47 68 L 50 65 M 50 65 L 53 68 L 56 65" stroke="#78350F" strokeWidth="2" strokeLinecap="round" fill="none" /><path d="M 41 71 L 44 74 L 47 71 M 53 71 L 56 74 L 59 71" stroke="#78350F" strokeWidth="2" strokeLinecap="round" fill="none" /></svg>`
+      },
+      {
+        id: 'cat',
+        name: 'Cat',
+        category: 'Farm',
+        babyName: 'Kitten',
+        fact: 'Cats can make over 100 different vocal sounds!',
+        soundType: 'meow',
+        onomatopoeia: 'Meow!',
+        color: '#F43F5E',
+        bgColor: 'bg-rose-50',
+        borderColor: 'border-rose-400',
+        textColor: 'text-rose-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FDA4AF" /><polygon points="20,25 15,5 38,20" fill="#F43F5E" /><polygon points="80,25 85,5 62,20" fill="#F43F5E" /><ellipse cx="34" cy="45" rx="7" ry="10" fill="#FFFFFF" /><ellipse cx="66" cy="45" rx="7" ry="10" fill="#FFFFFF" /><circle cx="34" cy="45" r="3.5" fill="#1F2937" /><circle cx="66" cy="45" r="3.5" fill="#1F2937" /><polygon points="50,56 45,51 55,51" fill="#E11D48" /><path d="M 45 61 Q 50 66 55 61" stroke="#4C0519" strokeWidth="2" strokeLinecap="round" fill="none" /><path d="M 25 56 L 10 54 M 25 61 L 8 62 M 75 56 L 90 54 M 75 61 L 92 62" stroke="#4C0519" strokeWidth="1.5" strokeLinecap="round" /></svg>`
+      },
+      {
+        id: 'cow',
+        name: 'Cow',
+        category: 'Farm',
+        babyName: 'Calf',
+        fact: 'Cows have a great memory and can remember their friends!',
+        soundType: 'moo',
+        onomatopoeia: 'Moo!',
+        color: '#475569',
+        bgColor: 'bg-slate-100',
+        borderColor: 'border-slate-400',
+        textColor: 'text-slate-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#F8FAFC" stroke="#E2E8F0" strokeWidth="2" /><path d="M 20 30 Q 30 20 40 40 Q 25 65 20 30 Z" fill="#334155" /><path d="M 80 40 Q 65 65 70 75 Q 85 65 80 40 Z" fill="#334155" /><ellipse cx="50" cy="62" rx="25" ry="16" fill="#F1F5F9" /><circle cx="35" cy="44" r="5" fill="#334155" /><circle cx="65" cy="44" r="5" fill="#334155" /><ellipse cx="50" cy="62" rx="14" ry="9" fill="#FDA4AF" opacity="0.7" /><circle cx="43" cy="60" r="2.5" fill="#475569" /><circle cx="57" cy="60" r="2.5" fill="#475569" /></svg>`
+      },
+      {
+        id: 'duck',
+        name: 'Duck',
+        category: 'Farm',
+        babyName: 'Duckling',
+        fact: 'Duck feathers are highly waterproof due to natural oils!',
+        soundType: 'quack',
+        onomatopoeia: 'Quack, Quack!',
+        color: '#0EA5E9',
+        bgColor: 'bg-sky-50',
+        borderColor: 'border-sky-400',
+        textColor: 'text-sky-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FDE047" /><circle cx="42" cy="40" r="4" fill="#0F172A" /><circle cx="40" cy="38" r="1" fill="#FFFFFF" /><ellipse cx="64" cy="50" rx="16" ry="10" fill="#F97316" /><path d="M 64 50 Q 82 50 82 43 Q 76 36 64 42" fill="#F97316" /><ellipse cx="44" cy="64" rx="22" ry="14" fill="#FACC15" /></svg>`
+      },
+      {
+        id: 'sheep',
+        name: 'Sheep',
+        category: 'Farm',
+        babyName: 'Lamb',
+        fact: 'Sheep have a field of vision of around 300 degrees!',
+        soundType: 'baa',
+        onomatopoeia: 'Baa!',
+        color: '#10B981',
+        bgColor: 'bg-emerald-50',
+        borderColor: 'border-emerald-300',
+        textColor: 'text-emerald-800',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#E2E8F0" /><circle cx="35" cy="40" r="12" fill="#F8FAFC" /><circle cx="65" cy="40" r="12" fill="#F8FAFC" /><circle cx="50" cy="60" r="15" fill="#F8FAFC" /><circle cx="50" cy="45" r="15" fill="#F8FAFC" /><ellipse cx="50" cy="48" rx="10" ry="12" fill="#FCA5A5" /><ellipse cx="38" cy="44" rx="3" ry="6" transform="rotate(-30 38 44)" fill="#F59E0B" /><ellipse cx="62" cy="44" rx="3" ry="6" transform="rotate(30 62 44)" fill="#F59E0B" /><circle cx="46" cy="45" r="2" fill="#1F2937" /><circle cx="54" cy="45" r="2" fill="#1F2937" /><path d="M 47 53 Q 50 56 53 53" stroke="#1F2937" strokeWidth="1.5" fill="none" /></svg>`
+      },
+      {
+        id: 'horse',
+        name: 'Horse',
+        category: 'Farm',
+        babyName: 'Foal',
+        fact: 'Horses can sleep both standing up and lying down!',
+        soundType: 'neigh',
+        onomatopoeia: 'Neigh!',
+        color: '#B45309',
+        bgColor: 'bg-amber-100',
+        borderColor: 'border-amber-500',
+        textColor: 'text-amber-900',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#D97706" /><ellipse cx="50" cy="62" rx="14" ry="12" fill="#F59E0B" /><polygon points="35,32 30,12 42,22" fill="#78350F" /><polygon points="65,32 70,12 58,22" fill="#78350F" /><circle cx="40" cy="42" r="3" fill="#1F2937" /><circle cx="60" cy="42" r="3" fill="#1F2937" /><circle cx="44" cy="62" r="2" fill="#1F2937" /><circle cx="56" cy="62" r="2" fill="#1F2937" /></svg>`
+      },
+      {
+        id: 'chicken',
+        name: 'Chicken',
+        category: 'Farm',
+        babyName: 'Chick',
+        fact: 'Chickens can remember over 100 different faces!',
+        soundType: 'cluck',
+        onomatopoeia: 'Cluck!',
+        color: '#EF4444',
+        bgColor: 'bg-rose-100',
+        borderColor: 'border-rose-400',
+        textColor: 'text-rose-900',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#F8FAFC" stroke="#E2E8F0" strokeWidth="2" /><circle cx="50" cy="18" r="8" fill="#EF4444" /><circle cx="42" cy="22" r="6" fill="#EF4444" /><circle cx="58" cy="22" r="6" fill="#EF4444" /><circle cx="50" cy="45" r="24" fill="#F1F5F9" /><polygon points="50,42 42,52 58,52" fill="#F59E0B" /><ellipse cx="50" cy="56" rx="5" ry="8" fill="#EF4444" /><circle cx="42" cy="38" r="3" fill="#1F2937" /><circle cx="58" cy="38" r="3" fill="#1F2937" /></svg>`
+      },
+      {
+        id: 'dog',
+        name: 'Dog',
+        category: 'Farm',
+        babyName: 'Puppy',
+        fact: 'A dog’s sense of smell is 40,000 times stronger than ours!',
+        soundType: 'bark',
+        onomatopoeia: 'Woof, Woof!',
+        color: '#854D0E',
+        bgColor: 'bg-amber-50',
+        borderColor: 'border-amber-400',
+        textColor: 'text-amber-950',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#A16207" /><ellipse cx="20" cy="42" rx="7" ry="14" fill="#713F12" /><ellipse cx="80" cy="42" rx="7" ry="14" fill="#713F12" /><ellipse cx="50" cy="58" rx="12" ry="10" fill="#FEF08A" /><ellipse cx="50" cy="52" rx="4" ry="3" fill="#1F2937" /><circle cx="38" cy="40" r="3" fill="#1F2937" /><circle cx="62" cy="40" r="3" fill="#1F2937" /><path d="M 45 62 Q 50 66 55 62" stroke="#1F2937" strokeWidth="2" fill="none" /></svg>`
+      },
+      {
+        id: 'tiger',
+        name: 'Tiger',
+        category: 'Jungle',
+        babyName: 'Cub',
+        fact: 'No two tigers have the exact same stripe pattern!',
+        soundType: 'growl',
+        onomatopoeia: 'Grrr!',
+        color: '#EA580C',
+        bgColor: 'bg-orange-100',
+        borderColor: 'border-orange-500',
+        textColor: 'text-orange-950',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#F97316" /><path d="M 12 40 L 26 44 L 12 48 Z" fill="#1F2937" /><path d="M 88 40 L 74 44 L 88 48 Z" fill="#1F2937" /><path d="M 50 12 L 46 25 L 54 25 Z" fill="#1F2937" /><circle cx="36" cy="42" r="3.5" fill="#1F2937" /><circle cx="64" cy="42" r="3.5" fill="#1F2937" /><ellipse cx="50" cy="58" rx="10" ry="8" fill="#F8FAFC" /><polygon points="50,54 46,50 54,50" fill="#1F2937" /><path d="M 46 58 Q 50 62 54 58" stroke="#1F2937" strokeWidth="2" fill="none" /></svg>`
+      },
+      {
+        id: 'snake',
+        name: 'Snake',
+        category: 'Jungle',
+        babyName: 'Snakelet',
+        fact: 'Snakes smell with their tongues instead of their noses!',
+        soundType: 'hiss',
+        onomatopoeia: 'Hiss!',
+        color: '#15803D',
+        bgColor: 'bg-green-100',
+        borderColor: 'border-green-500',
+        textColor: 'text-green-950',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#22C55E" /><path d="M 50 16 A 34 34 0 1 0 84 50 A 24 24 0 1 0 50 74" fill="none" stroke="#15803D" strokeWidth="12" strokeLinecap="round" /><circle cx="50" cy="44" r="14" fill="#22C55E" stroke="#15803D" strokeWidth="3" /><circle cx="44" cy="40" r="2.5" fill="#1F2937" /><circle cx="56" cy="40" r="2.5" fill="#1F2937" /><path d="M 50 52 L 50 62 L 47 66 M 50 62 L 53 66" stroke="#EF4444" strokeWidth="2" fill="none" /></svg>`
+      },
+      {
+        id: 'dolphin',
+        name: 'Dolphin',
+        category: 'Sea',
+        babyName: 'Calf',
+        fact: 'Dolphins sleep with only one half of their brain!',
+        soundType: 'click',
+        onomatopoeia: 'Click!',
+        color: '#0284C7',
+        bgColor: 'bg-sky-100',
+        borderColor: 'border-sky-400',
+        textColor: 'text-sky-950',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#38BDF8" /><path d="M 22 62 Q 50 22 78 52 Q 62 48 42 72 Z" fill="#0284C7" /><path d="M 44 32 Q 40 18 32 25 Q 44 28 44 32 Z" fill="#0284C7" /><circle cx="68" cy="44" r="2.5" fill="#1F2937" /><path d="M 72 48 Q 68 52 64 48" stroke="#1F2937" strokeWidth="1.5" fill="none" /></svg>`
+      },
+      {
+        id: 'whale',
+        name: 'Whale',
+        category: 'Sea',
+        babyName: 'Calf',
+        fact: 'Blue whales are the largest animals to ever live!',
+        soundType: 'sing',
+        onomatopoeia: 'Awooo!',
+        color: '#1E3A8A',
+        bgColor: 'bg-indigo-100',
+        borderColor: 'border-indigo-400',
+        textColor: 'text-indigo-950',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#1E3A8A" /><ellipse cx="46" cy="55" rx="26" ry="18" fill="#3B82F6" /><path d="M 68 55 L 82 45 L 82 65 Z" fill="#3B82F6" /><circle cx="34" cy="48" r="3" fill="#1F2937" /><path d="M 32 58 Q 42 66 52 58" stroke="#1F2937" strokeWidth="2.5" fill="none" strokeLinecap="round" /><path d="M 46 36 L 46 22 M 42 25 Q 46 15 50 25" stroke="#93C5FD" strokeWidth="3" strokeLinecap="round" fill="none" /></svg>`
+      },
+      {
+        id: 'zebra',
+        name: 'Zebra',
+        category: 'Safari',
+        babyName: 'Foal',
+        fact: 'Zebra stripes act as a natural bug repellent!',
+        soundType: 'whinny',
+        onomatopoeia: 'Brai!',
+        color: '#0F172A',
+        bgColor: 'bg-slate-100',
+        borderColor: 'border-slate-400',
+        textColor: 'text-slate-950',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FFFFFF" stroke="#0F172A" strokeWidth="2" /><path d="M 22 25 Q 50 30 78 25 M 18 42 Q 50 48 82 42 M 16 58 Q 50 64 84 58 M 18 72 Q 50 78 82 72" stroke="#0F172A" strokeWidth="6" fill="none" /><polygon points="35,28 28,10 40,20" fill="#0F172A" /><polygon points="65,28 72,10 60,20" fill="#0F172A" /><ellipse cx="50" cy="68" rx="14" ry="10" fill="#0F172A" /><circle cx="38" cy="44" r="3.5" fill="#1F2937" /><circle cx="62" cy="44" r="3.5" fill="#1F2937" /></svg>`
+      },
+      {
+        id: 'giraffe',
+        name: 'Giraffe',
+        category: 'Safari',
+        babyName: 'Calf',
+        fact: 'Giraffes only need about 30 minutes of sleep a day!',
+        soundType: 'hum',
+        onomatopoeia: 'Hummm!',
+        color: '#CA8A04',
+        bgColor: 'bg-yellow-100',
+        borderColor: 'border-yellow-400',
+        textColor: 'text-yellow-950',
+        svg: `<svg class="w-full h-full" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FACC15" /><circle cx="35" cy="52" r="5" fill="#A16207" /><circle cx="65" cy="48" r="6" fill="#A16207" /><circle cx="48" cy="68" r="8" fill="#A16207" /><ellipse cx="28" cy="24" rx="4" ry="12" transform="rotate(-30 28 24)" fill="#FACC15" /><ellipse cx="72" cy="24" rx="4" ry="12" transform="rotate(30 72 24)" fill="#FACC15" /><rect x="42" y="10" width="3" height="12" rx="1.5" fill="#A16207" /><rect x="55" y="10" width="3" height="12" rx="1.5" fill="#A16207" /><circle cx="43.5" cy="9" r="2.5" fill="#A16207" /><circle cx="56.5" cy="9" r="2.5" fill="#A16207" /><ellipse cx="50" cy="42" rx="14" ry="18" fill="#FACC15" /><ellipse cx="50" cy="50" rx="10" ry="8" fill="#FEF08A" /><circle cx="42" cy="36" r="3" fill="#1F2937" /><circle cx="58" cy="36" r="3" fill="#1F2937" /></svg>`
+      }
+    ];
+
+    const MOTIVATIONAL_PHRASES = [
+      "Incredible! That was perfect! 🎉",
+      "Superb! You are a zoology master! 🦁",
+      "Fantastic! Keep up the brilliant work! 🚀",
+      "Wow! Spot on! Your ears are sharp! 👂✨",
+      "Brilliant! Awesome speed! 🏎️",
+      "Amazing job! You matched it perfectly! 🌈",
+      "You are doing so great! Keep it up! 🏆"
+    ];
+
+    // --- VARIABLES DE ESTADO LOCAL ---
+    let stars = parseInt(localStorage.getItem('animal_stars_v3') || '0', 10);
+    let unlockedAnimals = JSON.parse(localStorage.getItem('unlocked_animals_v3') || '["lion", "elephant", "frog", "sheep", "horse"]');
+    
+    let currentScreen = 'welcome';
+    
+    // Estados del Explorador
+    let explorerCategory = 'All';
+    let explorerIndex = 0;
+    let filteredExplorerList = [...ANIMAL_DATABASE];
+
+    // Estados de la Carrera
+    let raceQuestion = null;
+    let playerDistance = 0;
+    let rivalDistance = 0;
+    let rivalInterval = null;
+    let raceFinished = false;
+
+    // Estados del Rompecabezas
+    let puzzleAnimal = null;
+    let puzzleLevel = 1;
+    let puzzlePieces = [];
+    let selectedPieceIndex = null;
+    let puzzleCompleted = false;
+
+    // Estados de Deletreo
+    let spellingQuestion = null;
+    let scrambledLetters = [];
+    let builtWord = "";
+    let spellingCompleted = false;
+
+    // Estados de Hábitats
+    let habitatQuestion = null;
+    let habitatCompleted = false;
+
+    // --- SÍNTESIS DE VOZ ---
+    function playOnomatopoeia(animalId) {
+      const animal = ANIMAL_DATABASE.find(a => a.id === animalId);
+      if (!animal) return;
+
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(animal.onomatopoeia);
+        utterance.lang = 'en-US';
+
+        // Modificando tonos y velocidades de acuerdo al animal
+        switch (animal.id) {
+          case 'cat': utterance.pitch = 1.6; break;
+          case 'cow': utterance.pitch = 0.55; utterance.rate = 0.6; break;
+          case 'duck': utterance.pitch = 1.3; utterance.rate = 1.3; break;
+          case 'lion': utterance.pitch = 0.4; utterance.rate = 0.7; break;
+          case 'pig': utterance.pitch = 0.8; utterance.rate = 1.2; break;
+          case 'bee': utterance.pitch = 1.8; utterance.rate = 1.6; break;
+          case 'frog': utterance.pitch = 0.65; utterance.rate = 0.95; break;
+          case 'owl': utterance.pitch = 0.9; utterance.rate = 0.8; break;
+          case 'elephant': utterance.pitch = 0.5; utterance.rate = 0.75; break;
+          case 'monkey': utterance.pitch = 1.6; utterance.rate = 1.5; break;
+          case 'sheep': utterance.pitch = 1.25; utterance.rate = 0.95; break;
+          case 'dog': utterance.pitch = 1.15; utterance.rate = 1.2; break;
+          case 'tiger': utterance.pitch = 0.35; utterance.rate = 0.75; break;
+          case 'snake': utterance.pitch = 1.6; utterance.rate = 0.8; break;
+        }
+        window.speechSynthesis.speak(utterance);
+      }
+      
+      // Desbloqueo automático al interactuar
+      unlockAnimal(animalId);
+    }
+
+    function speakWord(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-US';
+        utterance.pitch = 1.1;
+        utterance.rate = 0.85;
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    // --- SISTEMA DE LOGROS & ESTRELLAS ---
+    function updateStarsAndRank(amount) {
+      stars += amount;
+      localStorage.setItem('animal_stars_v3', stars);
+      document.getElementById('star-counter').innerText = `${stars} Stars`;
+
+      // Calcular Rango
+      const rankEl = document.getElementById('ranger-rank');
+      rankEl.className = "px-4 py-1.5 rounded-full font-black text-xs uppercase tracking-wide shadow-sm ";
+      if (stars < 30) {
+        rankEl.innerText = 'Junior Ranger 🐾';
+        rankEl.classList.add('bg-amber-500', 'text-white');
+      } else if (stars < 75) {
+        rankEl.innerText = 'Eco Scout 🌲';
+        rankEl.classList.add('bg-emerald-500', 'text-white');
+      } else if (stars < 150) {
+        rankEl.innerText = 'Wildlife Tracker 🔍';
+        rankEl.classList.add('bg-cyan-500', 'text-white');
+      } else {
+        rankEl.innerText = 'Zoologist Expert 👑';
+        rankEl.classList.add('bg-purple-600', 'text-white', 'animate-pulse');
+      }
+    }
+
+    function unlockAnimal(id) {
+      if (!unlockedAnimals.includes(id)) {
+        unlockedAnimals.push(id);
+        localStorage.setItem('unlocked_animals_v3', JSON.stringify(unlockedAnimals));
+        renderStickers();
+      }
+    }
+
+    function renderStickers() {
+      const grid = document.getElementById('sticker-grid');
+      document.getElementById('sticker-ratio').innerText = `${unlockedAnimals.length} / ${ANIMAL_DATABASE.length}`;
+      grid.innerHTML = '';
+
+      ANIMAL_DATABASE.forEach(animal => {
+        const isUnlocked = unlockedAnimals.includes(animal.id);
+        const btn = document.createElement('button');
+        btn.className = `aspect-square p-1 rounded-xl transition-all relative flex flex-col items-center justify-center border-2 ${
+          isUnlocked 
+            ? `${animal.bgColor} ${animal.borderColor} hover:scale-105 active:scale-95 shadow-sm cursor-pointer` 
+            : 'bg-slate-100 border-slate-200 cursor-not-allowed opacity-40'
+        }`;
         
-        <!-- PAINEL DE PAPELÃO 1: TOPS -->
-        <div class="paper-card rounded-none p-3 flex flex-col h-[350px]">
-            <div class="bg-white text-black text-center py-1.5 border-3 border-black rounded-none mb-3">
-                <h4 class="font-black text-lg uppercase tracking-tight">TOPS</h4>
-                <span class="text-xs block font-bold text-gray-600">(Camisetas, Sudaderas, Chaquetas)</span>
+        if (isUnlocked) {
+          btn.onclick = () => playOnomatopoeia(animal.id);
+          btn.innerHTML = `
+            <div class="w-full h-full flex flex-col justify-between items-center">
+              <div class="w-full h-[80%]">${animal.svg}</div>
+              <span class="text-[7px] font-black uppercase text-slate-600 block truncate w-full text-center">
+                ${animal.name}
+              </span>
             </div>
-            <div id="grid-tops" class="grid grid-cols-2 gap-2 overflow-y-auto pr-1 grid-scroll flex-grow">
-                <!-- Tops injetados dinamicamente -->
+          `;
+        } else {
+          btn.innerHTML = `<span class="text-sm font-bold text-slate-400">🔒</span>`;
+        }
+        grid.appendChild(btn);
+      });
+    }
+
+    // --- NAVEGACIÓN GENERAL ---
+    function changeScreen(screenName) {
+      currentScreen = screenName;
+      // Parar interval de carrera por si acaso
+      clearInterval(rivalInterval);
+
+      // Ocultar todas las pantallas
+      document.getElementById('screen-welcome').classList.add('hidden');
+      document.getElementById('screen-explorer').classList.add('hidden');
+      document.getElementById('screen-race').classList.add('hidden');
+      document.getElementById('screen-puzzle').classList.add('hidden');
+      document.getElementById('screen-spelling').classList.add('hidden');
+      document.getElementById('screen-habitats').classList.add('hidden');
+
+      // Mostrar la seleccionada
+      document.getElementById(`screen-${screenName}`).classList.remove('hidden');
+    }
+
+    // --- EFECTO DE CONFETI EN CANVAS ---
+    let confettiActive = false;
+    function triggerConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      canvas.style.display = 'block';
+      const ctx = canvas.getContext('2d');
+      let animationFrameId;
+      const particles = [];
+      const colors = ['#F59E0B', '#10B981', '#3B82F6', '#EF4444', '#EC4899', '#8B5CF6'];
+
+      canvas.width = canvas.parentElement.clientWidth;
+      canvas.height = canvas.parentElement.clientHeight;
+
+      for (let i = 0; i < 60; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * -150 - 20,
+          size: Math.random() * 10 + 5,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedY: Math.random() * 3.5 + 2.5,
+          speedX: Math.random() * 3 - 1.5,
+          rotation: Math.random() * 360,
+          rotationSpeed: Math.random() * 6 - 3
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        particles.forEach(p => {
+          if (p.y < canvas.height) {
+            alive = true;
+            p.y += p.speedY;
+            p.x += p.speedX;
+            p.rotation += p.rotationSpeed;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate((p.rotation * Math.PI) / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+            ctx.restore();
+          }
+        });
+
+        if (alive) {
+          animationFrameId = requestAnimationFrame(draw);
+        } else {
+          canvas.style.display = 'none';
+        }
+      }
+      draw();
+    }
+
+    // --- 1. CONFIGURACIÓN DEL EXPLORADOR ---
+    function initExplorer() {
+      explorerCategory = 'All';
+      filterExplorer('All');
+      changeScreen('explorer');
+    }
+
+    function filterExplorer(cat) {
+      explorerCategory = cat;
+      // Actualizar botones de UI
+      const btns = document.querySelectorAll('.category-btn');
+      btns.forEach(btn => {
+        if (btn.innerText.includes(cat)) {
+          btn.className = "category-btn px-2.5 py-0.5 rounded-full font-black text-[9px] transition-all uppercase tracking-wider bg-sky-500 text-white shadow-md";
+        } else {
+          btn.className = "category-btn px-2.5 py-0.5 rounded-full font-black text-[9px] transition-all uppercase tracking-wider bg-slate-100 text-slate-600 hover:bg-slate-200";
+        }
+      });
+
+      if (cat === 'All') {
+        filteredExplorerList = [...ANIMAL_DATABASE];
+      } else {
+        filteredExplorerList = ANIMAL_DATABASE.filter(a => a.category === cat);
+      }
+      explorerIndex = 0;
+      renderCurrentExplorer();
+    }
+
+    function renderCurrentExplorer() {
+      const animal = filteredExplorerList[explorerIndex];
+      if (!animal) return;
+
+      const svgCont = document.getElementById('explorer-svg-container');
+      svgCont.className = `w-36 h-36 sm:w-44 sm:h-44 p-3 rounded-3xl ${animal.bgColor} border-4 ${animal.borderColor} shadow-lg flex items-center justify-center relative transform transition-transform duration-200 hover:scale-[1.02]`;
+      svgCont.innerHTML = animal.svg;
+
+      document.getElementById('explorer-name').innerText = animal.name;
+      document.getElementById('explorer-baby').innerText = animal.babyName;
+      document.getElementById('explorer-fact').innerText = `"${animal.fact}"`;
+      document.getElementById('explorer-habitat').innerText = animal.category;
+    }
+
+    function interactCurrentExplorer() {
+      const animal = filteredExplorerList[explorerIndex];
+      if (!animal) return;
+
+      const svgCont = document.getElementById('explorer-svg-container');
+      svgCont.classList.add('wiggling');
+      playOnomatopoeia(animal.id);
+
+      setTimeout(() => {
+        svgCont.classList.remove('wiggling');
+      }, 500);
+    }
+
+    function navigateExplorer(dir) {
+      explorerIndex += dir;
+      if (explorerIndex < 0) {
+        explorerIndex = filteredExplorerList.length - 1;
+      } else if (explorerIndex >= filteredExplorerList.length) {
+        explorerIndex = 0;
+      }
+      renderCurrentExplorer();
+    }
+
+
+    // --- 2. CONFIGURACIÓN DEL MINIJUEGO DE LA CARRERA ---
+    function initRace() {
+      playerDistance = 0;
+      rivalDistance = 0;
+      raceFinished = false;
+
+      document.getElementById('player-racer').style.left = 'calc(0% - 16px)';
+      document.getElementById('rival-racer').style.left = 'calc(0% - 16px)';
+      document.getElementById('race-gameplay').classList.remove('hidden');
+      document.getElementById('race-finished-panel').classList.add('hidden');
+
+      setupRaceQuestion();
+      changeScreen('race');
+
+      // Loop de movimiento automático para la tortuga rival
+      clearInterval(rivalInterval);
+      rivalInterval = setInterval(() => {
+        if (!raceFinished) {
+          rivalDistance += Math.floor(Math.random() * 8) + 4;
+          if (rivalDistance >= 100) {
+            rivalDistance = 100;
+            finishRace('rival');
+          }
+          document.getElementById('rival-racer').style.left = `calc(${rivalDistance}% - 16px)`;
+        }
+      }, 2000);
+    }
+
+    function setupRaceQuestion() {
+      const correct = ANIMAL_DATABASE[Math.floor(Math.random() * ANIMAL_DATABASE.length)];
+      const filtered = ANIMAL_DATABASE.filter(a => a.id !== correct.id);
+      const shuffled = filtered.sort(() => 0.5 - Math.random());
+      const options = [correct, shuffled[0], shuffled[1], shuffled[2]].sort(() => 0.5 - Math.random());
+
+      raceQuestion = correct;
+      document.getElementById('race-svg-container').innerHTML = correct.svg;
+      document.getElementById('race-sound-btn').onclick = () => playOnomatopoeia(correct.id);
+
+      const optionsGrid = document.getElementById('race-options-grid');
+      optionsGrid.innerHTML = '';
+
+      options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.className = "py-2.5 px-3 rounded-xl font-black text-xs transition-all uppercase bg-slate-50 hover:bg-slate-100 border-b-4 border-slate-300 active:border-b-0 text-slate-800";
+        btn.innerText = opt.name;
+        btn.onclick = () => checkRaceAnswer(opt, btn);
+        optionsGrid.appendChild(btn);
+      });
+    }
+
+    function checkRaceAnswer(selectedOption, clickedBtn) {
+      const buttons = document.querySelectorAll('#race-options-grid button');
+      buttons.forEach(btn => btn.disabled = true);
+
+      if (selectedOption.id === raceQuestion.id) {
+        // Correcto! Avanza el jugador
+        clickedBtn.className = "py-2.5 px-3 rounded-xl font-black text-xs transition-all uppercase bg-emerald-500 text-white border-b-4 border-emerald-700 animate-pulse";
+        playerDistance += 25;
+        if (playerDistance >= 100) {
+          playerDistance = 100;
+          finishRace('player');
+        } else {
+          triggerConfetti();
+          playOnomatopoeia(raceQuestion.id);
+          setTimeout(setupRaceQuestion, 1500);
+        }
+        document.getElementById('player-racer').style.left = `calc(${playerDistance}% - 16px)`;
+      } else {
+        // Incorrecto! Feedback de error
+        clickedBtn.className = "py-2.5 px-3 rounded-xl font-black text-xs transition-all uppercase bg-rose-500 text-white border-b-4 border-rose-700";
+        // Mostrar cuál era la correcta
+        buttons.forEach(btn => {
+          if (btn.innerText.toUpperCase() === raceQuestion.name.toUpperCase()) {
+            btn.className = "py-2.5 px-3 rounded-xl font-black text-xs transition-all uppercase bg-emerald-500 text-white border-b-4 border-emerald-700";
+          }
+        });
+        setTimeout(setupRaceQuestion, 1500);
+      }
+    }
+
+    function finishRace(winner) {
+      raceFinished = true;
+      clearInterval(rivalInterval);
+
+      document.getElementById('race-gameplay').classList.add('hidden');
+      const panel = document.getElementById('race-finished-panel');
+      panel.classList.remove('hidden');
+
+      if (winner === 'player') {
+        document.getElementById('race-icon').innerText = '🏆';
+        document.getElementById('race-title').innerText = 'You Won!';
+        document.getElementById('race-feedback').innerText = 'Spectacular! You are faster than the speedy turtle! Here are +15 Stars!';
+        updateStarsAndRank(15);
+        triggerConfetti();
+      } else {
+        document.getElementById('race-icon').innerText = '🐢';
+        document.getElementById('race-title').innerText = 'Oh No!';
+        document.getElementById('race-feedback').innerText = 'The turtle reached the finish line first! Play again to beat it next time!';
+      }
+    }
+
+    function restartRace() {
+      initRace();
+    }
+
+
+    // --- 3. CONFIGURACIÓN DEL ROMPECABEZAS ---
+    function initPuzzle(level) {
+      puzzleLevel = level;
+      puzzleCompleted = false;
+      selectedPieceIndex = null;
+
+      // Actualizar estilo botones niveles
+      for (let i = 1; i <= 3; i++) {
+        const btn = document.getElementById(`lvl-btn-${i}`);
+        if (i === level) {
+          btn.className = "px-2.5 py-1 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all border-b-2 bg-indigo-600 text-white scale-105";
+        } else {
+          btn.className = "px-2.5 py-1 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all border-b-2 bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100";
+        }
+      }
+
+      puzzleAnimal = ANIMAL_DATABASE[Math.floor(Math.random() * ANIMAL_DATABASE.length)];
+      
+      const size = level === 1 ? 2 : level === 2 ? 3 : 4;
+      const totalPieces = size * size;
+
+      // Mezclar indices de piezas
+      puzzlePieces = Array.from({ length: totalPieces }, (_, i) => i).sort(() => 0.5 - Math.random());
+
+      document.getElementById('puzzle-completion-card').classList.add('hidden');
+      document.getElementById('puzzle-guide-text').classList.remove('hidden');
+
+      renderPuzzleGrid();
+      changeScreen('puzzle');
+    }
+
+    function renderPuzzleGrid() {
+      const size = puzzleLevel === 1 ? 2 : puzzleLevel === 2 ? 3 : 4;
+      const grid = document.getElementById('puzzle-grid');
+      
+      grid.style.gridTemplateColumns = `repeat(${size}, minmax(0, 1fr))`;
+      grid.style.gridTemplateRows = `repeat(${size}, minmax(0, 1fr))`;
+      grid.innerHTML = '';
+
+      puzzlePieces.forEach((pieceVal, slotIndex) => {
+        const isSelected = selectedPieceIndex === slotIndex;
+        const btn = document.createElement('button');
+        btn.className = `overflow-hidden relative transition-all rounded-lg w-full h-full p-0.5 ${
+          isSelected ? 'ring-4 ring-indigo-500 scale-95 z-20 shadow-inner' : 'hover:scale-[1.01]'
+        }`;
+
+        btn.onclick = () => selectPuzzlePiece(slotIndex);
+
+        // Renderizado del pedazo de la imagen desfasada con offsets absolutos
+        btn.innerHTML = `
+          <div class="w-full h-full relative overflow-hidden">
+            <div class="absolute ${puzzleAnimal.bgColor} rounded-lg border border-indigo-100" style="
+              width: ${size * 100}%;
+              height: ${size * 100}%;
+              left: ${-(pieceVal % size) * 100}%;
+              top: ${-Math.floor(pieceVal / size) * 100}%;
+            ">
+              ${puzzleAnimal.svg}
             </div>
-        </div>
+          </div>
+          ${!puzzleCompleted ? `<span class="absolute bottom-1 right-1 bg-black/65 text-white text-[8px] font-bold px-1 py-0.5 rounded-full z-10 leading-none">${pieceVal + 1}</span>` : ''}
+        `;
+        grid.appendChild(btn);
+      });
+    }
 
-        <!-- PAINEL DE PAPELÃO 2: BOTTOMS -->
-        <div class="paper-card rounded-none p-3 flex flex-col h-[350px]">
-            <div class="bg-white text-black text-center py-1.5 border-3 border-black rounded-none mb-3">
-                <h4 class="font-black text-lg uppercase tracking-tight">BOTTOMS</h4>
-                <span class="text-xs block font-bold text-gray-600">(Pantalones, Faldas)</span>
-            </div>
-            <div id="grid-bottoms" class="grid grid-cols-2 gap-2 overflow-y-auto pr-1 grid-scroll flex-grow">
-                <!-- Bottoms injetados dinamicamente -->
-            </div>
-        </div>
+    function selectPuzzlePiece(slotIndex) {
+      if (puzzleCompleted) return;
 
-        <!-- PAINEL DE PAPELÃO 3: SHOES -->
-        <div class="paper-card rounded-none p-3 flex flex-col h-[350px]">
-            <div class="bg-white text-black text-center py-1.5 border-3 border-black rounded-none mb-3">
-                <h4 class="font-black text-lg uppercase tracking-tight">SHOES</h4>
-                <span class="text-xs block font-bold text-gray-600">(Zapatos)</span>
-            </div>
-            <div id="grid-shoes" class="grid grid-cols-2 gap-2 overflow-y-auto pr-1 grid-scroll flex-grow">
-                <!-- Shoes injetados dinamicamente -->
-            </div>
-        </div>
+      if (selectedPieceIndex === null) {
+        selectedPieceIndex = slotIndex;
+        renderPuzzleGrid();
+      } else {
+        // Intercambiar posiciones
+        const temp = puzzlePieces[selectedPieceIndex];
+        puzzlePieces[selectedPieceIndex] = puzzlePieces[slotIndex];
+        puzzlePieces[slotIndex] = temp;
 
-        <!-- PAINEL DE PAPELÃO 4: ACCESSORIES -->
-        <div class="paper-card rounded-none p-3 flex flex-col h-[350px]">
-            <div class="bg-white text-black text-center py-1.5 border-3 border-black rounded-none mb-3">
-                <h4 class="font-black text-lg uppercase tracking-tight">ACCESSORIES</h4>
-                <span class="text-xs block font-bold text-gray-600">(Accesorios)</span>
-            </div>
-            <div id="grid-accessories" class="grid grid-cols-2 gap-2 overflow-y-auto pr-1 grid-scroll flex-grow">
-                <!-- Accessories injetados dinamicamente -->
-            </div>
-        </div>
-    </section>
+        selectedPieceIndex = null;
+        checkPuzzleCompletion();
+      }
+    }
 
-    <!-- Barra de utilitários do painel inferior combinando com o mockup -->
-    <footer class="max-w-7xl w-full mx-auto grid grid-cols-2 md:grid-cols-4 gap-3 bg-white border-4 border-black p-3 shadow-[6px_6px_0px_rgba(0,0,0,1)] text-center">
-        <!-- Alternador de foco de colaração da roupa -->
-        <button onclick="toggleDyeFocus()" class="bg-white hover:bg-gray-100 border-3 border-black py-2.5 px-3 rounded-none shadow-[3px_3px_0px_black] transition-all flex flex-col items-center justify-center">
-            <span class="font-black text-xs sm:text-sm uppercase tracking-wider text-black">COLOR ROPA</span>
-            <span class="text-[9px] text-gray-600 font-bold uppercase">Change Color Focus</span>
-        </button>
+    function checkPuzzleCompletion() {
+      const size = puzzleLevel === 1 ? 2 : puzzleLevel === 2 ? 3 : 4;
+      const totalPieces = size * size;
+      
+      // Comprobar si el arreglo está ordenado de 0 a totalPieces - 1
+      const isOrdered = puzzlePieces.every((val, index) => val === index);
 
-        <!-- Botão de ligar/desligar som -->
-        <button onclick="toggleSounds()" id="btn-sounds" class="bg-white hover:bg-gray-100 border-3 border-black py-2.5 px-3 rounded-none shadow-[3px_3px_0px_black] transition-all flex flex-col items-center justify-center">
-            <span class="font-black text-xs sm:text-sm uppercase tracking-wider text-black flex items-center gap-1.5 justify-center">
-                SOUNDS <i id="sound-icon" class="fa-solid fa-volume-high"></i>
-            </span>
-            <span class="text-[9px] text-gray-600 font-bold uppercase">Sonidos</span>
-        </button>
+      if (isOrdered) {
+        puzzleCompleted = true;
+        const addedStars = puzzleLevel === 1 ? 10 : puzzleLevel === 2 ? 20 : 30;
+        updateStarsAndRank(addedStars);
+        triggerConfetti();
 
-        <!-- Botão de ativação de animação -->
-        <button onclick="toggleAnimations()" id="btn-anim" class="bg-white hover:bg-gray-100 border-3 border-black py-2.5 px-3 rounded-none shadow-[3px_3px_0px_black] transition-all flex flex-col items-center justify-center">
-            <span class="font-black text-xs sm:text-sm uppercase tracking-wider text-black flex items-center gap-1.5 justify-center">
-                ANIMATIONS <i id="anim-icon" class="fa-solid fa-play"></i>
-            </span>
-            <span class="text-[9px] text-gray-600 font-bold uppercase">Animaciones</span>
-        </button>
+        // Mostrar tarjeta final
+        document.getElementById('puzzle-completion-card').classList.remove('hidden');
+        document.getElementById('puzzle-guide-text').classList.add('hidden');
+        document.getElementById('puzzle-success-text').innerText = puzzleLevel === 3 
+          ? "Spectacular! Ultimate 4x4 Hard Puzzle Cleared! 🏆✨" 
+          : `Awesome! Level ${puzzleLevel} jigsaw solved! +${addedStars} Stars! 🧩🎉`;
 
-        <!-- Disparador de voz de pronúncia -->
-        <button onclick="speakFullOutfit()" class="bg-white hover:bg-gray-100 border-3 border-black py-2.5 px-3 rounded-none shadow-[3px_3px_0px_black] transition-all flex flex-col items-center justify-center">
-            <span class="font-black text-xs sm:text-sm uppercase tracking-wider text-black flex items-center gap-1.5 justify-center">
-                A2 PRONUNCIATION <i class="fa-solid fa-volume-high"></i>
-            </span>
-            <span class="text-[9px] text-gray-600 font-bold uppercase">Pronunciación A2</span>
-        </button>
-    </footer>
-
-    <script>
-        // Lista exata de giz de cera e valores hexadecimais para colorir
-        const crayons = [
-            { name: "Red", hex: "#e74c3c" },
-            { name: "Blue", hex: "#3498db" },
-            { name: "Green", hex: "#2ecc71" },
-            { name: "Yellow", hex: "#f1c40f" },
-            { name: "Orange", hex: "#e67e22" },
-            { name: "Black", hex: "#2c3e50" },
-            { name: "White", hex: "#ffffff" },
-            { name: "Brown", hex: "#8d6e63" }
-        ];
-
-        // Definiciones de los escenarios de South Park (Spots)
-        const spots = {
-            classroom: {
-                name: "Classroom",
-                color: "#df9a65",
-                platformClass: "bg-[#9c663c]",
-                html: `
-                    <!-- Área de fundo do quadro-negro verde -->
-                    <div class="absolute left-1/2 -translate-x-1/2 top-14 w-[92%] h-[68%] bg-[#1e352f] border-[10px] border-[#5c3a21] shadow-2xl z-0"></div>
-                    <!-- Camada de piso escolar cinza -->
-                    <div class="absolute inset-x-0 bottom-0 h-1/5 bg-[#6c7a72] border-t-4 border-black"></div>
-                    <!-- Cartaz esquerdo 1: Escola de South Park (Kenny) -->
-                    <div class="absolute left-3 top-4 w-[60px] h-[90px] bg-[#fdfaf2] border-2 border-black rotate-[-3deg] p-1 shadow-md z-10">
-                        <div class="bg-orange-500 w-full h-[52px] border border-black flex flex-col items-center justify-center relative overflow-hidden">
-                            <circle cx="26" cy="28" r="14" fill="#ff7f27" />
-                            <ellipse cx="26" cy="28" rx="8" ry="10" fill="#ffdcb4" />
-                            <circle cx="22" cy="28" r="3" fill="#fff" />
-                            <circle cx="30" cy="28" r="3" fill="#fff" />
-                        </div>
-                        <div class="text-[6px] font-black uppercase text-center mt-1 leading-none text-black">SOUTH PARK SCHOOL</div>
-                    </div>
-                    <!-- Janela direita mostrando montanhas com neve -->
-                    <div class="absolute right-3 top-4 w-[160px] h-[120px] bg-[#aed8f2] border-4 border-[#8b5a2b] flex flex-col justify-between shadow-lg z-10">
-                        <svg class="w-full h-full" viewBox="0 0 100 60" preserveAspectRatio="none">
-                            <polygon points="-5,60 15,35 35,60" fill="#1b4d22" />
-                            <polygon points="65,60 85,30 105,60" fill="#1b4d22" />
-                            <polygon points="10,60 50,22 90,60" fill="#ffffff" stroke="#99bbcc" stroke-width="1" />
-                            <polygon points="40,60 75,16 110,60" fill="#ffffff" stroke="#99bbcc" stroke-width="1" />
-                        </svg>
-                    </div>
-                `
-            },
-            bus_stop: {
-                name: "Bus Stop",
-                color: "#e6f2ff", // Cielo claro de invierno
-                platformClass: "bg-[#718093]", // Acera de concreto nevada
-                html: `
-                    <!-- Montañas nevadas gigantes al fondo -->
-                    <svg class="absolute inset-0 w-full h-4/5" viewBox="0 0 100 100" preserveAspectRatio="none">
-                        <polygon points="0,80 30,30 65,80" fill="#f5f6fa" stroke="#dcdde1" stroke-width="1" />
-                        <polygon points="40,80 75,20 110,80" fill="#ffffff" stroke="#dcdde1" stroke-width="1" />
-                        <!-- Pinos verdes estilo South Park -->
-                        <polygon points="10,80 20,55 30,80" fill="#2f3640" />
-                        <polygon points="75,80 85,50 95,80" fill="#2c3e50" />
-                    </svg>
-                    <!-- Capa de nieve en el suelo -->
-                    <div class="absolute inset-x-0 bottom-0 h-1/4 bg-[#f1f2f6] border-t-4 border-black"></div>
-                    <!-- El icónico letrero de "South Park Bus Stop" -->
-                    <div class="absolute right-6 top-8 w-20 h-44 z-10 flex flex-col items-center">
-                        <line x1="40" y1="20" x2="40" y2="176" stroke="#2c3e50" stroke-width="5" />
-                        <div class="w-16 h-16 bg-[#f1c40f] border-3 border-black flex flex-col justify-center items-center text-center p-1 rounded-none shadow-[2px_2px_0px_black] rotate-[4deg]">
-                            <span class="text-[6px] font-black text-black leading-none uppercase">SOUTH PARK</span>
-                            <span class="text-[5px] font-extrabold text-black leading-none block mt-1 uppercase">BUS STOP</span>
-                        </div>
-                    </div>
-                `
-            },
-            neighborhood: {
-                name: "Snowy Neighborhood",
-                color: "#81ecec", // Cielo turquesa de South Park
-                platformClass: "bg-[#7f8c8d]", // Calle nevada
-                html: `
-                    <!-- Cerca de madera clásica de South Park -->
-                    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 400 300" preserveAspectRatio="none">
-                        <!-- Colinas nevadas del vecindario -->
-                        <path d="M 0,220 Q 150,160 300,210 T 400,200 L 400,300 L 0,300 Z" fill="#ffffff" stroke="#b2bec3" stroke-width="2" />
-                        <!-- Cerca de madera marrón -->
-                        <rect x="0" y="195" width="400" height="8" fill="#d35400" stroke="#000" stroke-width="2" />
-                        <!-- Postes de la cerca -->
-                        <rect x="30" y="185" width="8" height="25" fill="#e67e22" stroke="#000" stroke-width="1.5" />
-                        <rect x="90" y="185" width="8" height="25" fill="#e67e22" stroke="#000" stroke-width="1.5" />
-                        <rect x="150" y="185" width="8" height="25" fill="#e67e22" stroke="#000" stroke-width="1.5" />
-                        <rect x="210" y="185" width="8" height="25" fill="#e67e22" stroke="#000" stroke-width="1.5" />
-                        <rect x="270" y="185" width="8" height="25" fill="#e67e22" stroke="#000" stroke-width="1.5" />
-                        <rect x="330" y="185" width="8" height="25" fill="#e67e22" stroke="#000" stroke-width="1.5" />
-                        <rect x="390" y="185" width="8" height="25" fill="#e67e22" stroke="#000" stroke-width="1.5" />
-                    </svg>
-                    <!-- Piso cubierto de nieve espesa -->
-                    <div class="absolute inset-x-0 bottom-0 h-1/5 bg-[#ffffff] border-t-4 border-black"></div>
-                `
-            }
-        };
-
-        // Base de dados de todas as 26 roupas (PANTALONES REDISEÑADOS TOTALMENTE NATURALES, NO GEOMÉTRICOS NI RÍGIDOS)
-        const clothingData = {
-            tops: {
-                hoodie: {
-                    name_en: "Hoodie", name_es: "Sudadera con capucha",
-                    svg: `<!-- Hoodie macio de feltro com dobras e bolso frontal -->
-                          <path d="M 140,240 C 122,310 128,375 146,375 L 254,375 C 272,375 278,310 260,240 Z" fill="{color}" stroke="#000000" stroke-width="4" />
-                          <path d="M 148 245 Q 200 272 252 245" fill="none" stroke="#000000" stroke-width="3.5" />
-                          <!-- Dobra interna do capuz -->
-                          <path d="M 158 244 Q 200 286 242 244 Z" fill="{color}" opacity="0.95" stroke="#000000" stroke-width="2.5" />
-                          <!-- Linhas do cordão pendurado -->
-                          <path d="M 188 255 L 188 285" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round" />
-                          <path d="M 212 255 L 212 285" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round" />
-                          <!-- Bolso canguru -->
-                          <path d="M 172 315 C 172,315 180,365 190,365 L 210,365 C 220,365 228,315 228,315 Z" fill="{color}" opacity="0.8" stroke="#000000" stroke-width="2.5" />`
-                },
-                tshirt: {
-                    name_en: "T-shirt", name_es: "Camiseta",
-                    svg: `<!-- Camiseta padrão de gola redonda com caimento natural -->
-                          <path d="M 140,240 C 122,310 128,375 146,375 L 254,375 C 272,375 278,310 260,240 Z" fill="{color}" stroke="#000000" stroke-width="4" />
-                          <!-- Gola canelada em forma de elipse macia -->
-                          <ellipse cx="200" cy="242" rx="22" ry="7" fill="#ffdcb4" stroke="#000000" stroke-width="3" />
-                          <!-- Costuras decorativas na base para textura de feltro real -->
-                          <path d="M 146,370 L 254,370" fill="none" stroke="#000000" stroke-width="1.5" stroke-dasharray="3,3" />`
-                },
-                jacket: {
-                    name_en: "Jacket", name_es: "Chaqueta",
-                    svg: `<!-- Jaqueta clássica com gola alta elegante e zíper central -->
-                          <path d="M 140,240 C 122,310 128,375 146,375 L 254,375 C 272,375 278,310 260,240 Z" fill="{color}" stroke="#000000" stroke-width="4" />
-                          <!-- Aba da gola alta com sobreposição -->
-                          <path d="M 152 240 Q 200 282 248 240 Z" fill="#2c3e50" stroke="#000000" stroke-width="3.5" />
-                          <line x1="200" y1="240" x2="200" y2="375" stroke="#000000" stroke-width="4" />
-                          <!-- Puxador metálico do zíper de South Park -->
-                          <rect x="197" y="275" width="6" height="12" rx="2" fill="#95a5a6" stroke="#000000" stroke-width="2" />
-                          <!-- Bolsos laterais práticos -->
-                          <path d="M 154 320 L 174 340" stroke="#000000" stroke-width="3" stroke-linecap="round" />
-                          <path d="M 246 320 L 226 340" stroke="#000000" stroke-width="3" stroke-linecap="round" />`
-                },
-                shirt: {
-                    name_en: "Shirt", name_es: "Camisa",
-                    svg: `<!-- Camisa social de botão com gola dobrada e bolso no peito -->
-                          <path d="M 140,240 C 122,310 128,375 146,375 L 254,375 C 272,375 278,310 260,240 Z" fill="{color}" stroke="#000000" stroke-width="4" />
-                          <!-- Gola dobrada esquerda -->
-                          <path d="M 160,240 L 182,265 L 196,240" fill="{color}" stroke="#000" stroke-width="3" />
-                          <!-- Gola dobrada direita -->
-                          <path d="M 240,240 L 218,265 L 204,240" fill="{color}" stroke="#000" stroke-width="3" />
-                          <!-- Bolso frontal da camisa -->
-                          <path d="M 152,275 C 152,275 155,305 174,305 C 174,305 174,275 152,275 Z" fill="{color}" stroke="#000" stroke-width="2.5" />
-                          <!-- Fileira de botões pretos clássicos -->
-                          <line x1="200" y1="240" x2="200" y2="375" stroke="#000000" stroke-width="4" />
-                          <circle cx="200" cy="285" r="3.5" fill="#000000" />
-                          <circle cx="200" cy="315" r="3.5" fill="#000000" />
-                          <circle cx="200" cy="345" r="3.5" fill="#000000" />`
-                },
-                coat: {
-                    name_en: "Coat", name_es: "Abrigo",
-                    svg: `<!-- Casaco de inverno estendido e volumoso para frio intenso -->
-                          <path d="M 140,240 C 120,310 124,395 144,395 L 256,395 C 276,395 280,310 260,240 Z" fill="{color}" stroke="#000000" stroke-width="4" />
-                          <!-- Gola macia do casaco com formato de pele -->
-                          <ellipse cx="200" cy="244" rx="40" ry="11" fill="#ffcc99" stroke="#000" stroke-width="3.5" />
-                          <line x1="200" y1="240" x2="200" y2="395" stroke="#000000" stroke-width="4" />
-                          <!-- Botões grandes pretos tradicionais do programa -->
-                          <circle cx="200" cy="285" r="5" fill="#000" />
-                          <circle cx="200" cy="325" r="5" fill="#000" />
-                          <circle cx="200" cy="365" r="5" fill="#000" />`
-                },
-                vest: {
-                    name_en: "Vest", name_es: "Chaleco",
-                    svg: `<!-- Colete esportivo confortável sem mangas com gola em V -->
-                          <path d="M 140,240 C 122,310 128,375 146,375 L 254,375 C 272,375 278,310 260,240 Z" fill="{color}" stroke="#000000" stroke-width="4" />
-                          <!-- Abertura estilosa de gola V mostrando camisa branca embaixo -->
-                          <path d="M 170,240 L 200,280 L 230,240" fill="#ffffff" stroke="#000000" stroke-width="3.5" />`
-                }
-            },
-            bottoms: {
-                jeans: {
-                    name_en: "Jeans", name_es: "Vaqueros",
-                    svg: `<!-- Curva súper regordeta y fieltro arrugado en tobillos de Jeans reales -->
-                          <path d="M 144,360 C 134,380 142,420 156,420 L 198,420 C 198,390 192,360 192,360 Z" fill="{color}" stroke="#000000" stroke-width="4.5" />
-                          <path d="M 208,360 C 208,390 202,420 244,420 C 258,420 266,380 256,360 Z" fill="{color}" stroke="#000000" stroke-width="4.5" />
-                          <line x1="200" y1="365" x2="200" y2="415" stroke="#000" stroke-width="4" />
-                          <!-- Costuras decorativas y bolsillos -->
-                          <path d="M 142,372 C 148,375 160,375 164,368" fill="none" stroke="#fff" stroke-width="2" opacity="0.4" />
-                          <path d="M 254,372 C 248,375 236,375 232,368" fill="none" stroke="#fff" stroke-width="2" opacity="0.4" />
-                          <!-- Doblez del dobladillo en la bota del pantalón -->
-                          <path d="M 136,412 C 145,406 182,406 195,412" fill="none" stroke="#000" stroke-width="2" />
-                          <path d="M 205,412 C 218,406 254,406 264,412" fill="none" stroke="#000" stroke-width="2" />`
-                },
-                skirt: {
-                    name_en: "Skirt", name_es: "Falda",
-                    svg: `<!-- Falda tableada fluida y ondeada -->
-                          <path d="M 146,355 C 135,375 125,416 130,416 L 268,416 C 273,416 261,375 250,355 Z" fill="{color}" stroke="#000" stroke-width="4.5" />
-                          <path d="M 155,355 C 158,375 145,416 145,416" fill="none" stroke="#000" stroke-width="3" />
-                          <path d="M 178,355 C 182,375 172,416 172,416" fill="none" stroke="#000" stroke-width="3" />
-                          <path d="M 200,355 L 200,416" fill="none" stroke="#000" stroke-width="3.5" />
-                          <path d="M 222,355 C 218,375 228,416 228,416" fill="none" stroke="#000" stroke-width="3" />
-                          <path d="M 245,355 C 242,375 255,416 255,416" fill="none" stroke="#000" stroke-width="3" />`
-                },
-                shorts: {
-                    name_en: "Shorts", name_es: "Pantalones cortos",
-                    svg: `<!-- Pantalón muy corto y piernas de tono piel al descubierto -->
-                          <path d="M 146,360 L 254,360 L 254,396 C 254,396 210,398 204,396 L 200,378 L 196,396 C 190,398 146,396 146,396 Z" fill="{color}" stroke="#000000" stroke-width="4.5" />
-                          <path d="M 152,396 L 152,416 C 152,420 188,420 188,416 L 188,396" fill="#ffdcb4" stroke="#000" stroke-width="4" />
-                          <path d="M 212,396 L 212,416 C 212,420 248,420 248,416 L 248,396" fill="#ffdcb4" stroke="#000" stroke-width="4" />
-                          <line x1="200" y1="360" x2="200" y2="378" stroke="#000" stroke-width="4.5" />`
-                },
-                sweatpants: {
-                    name_en: "Sweatpants", name_es: "Pantalones deportivos",
-                    svg: `<!-- Pants súper bombachos, sueltos y con resortes arrugados en tobillos -->
-                          <path d="M 141,358 C 126,375 130,422 154,422 L 195,422 C 195,392 192,358 192,358 Z" fill="{color}" stroke="#000000" stroke-width="4.5" />
-                          <path d="M 207,358 C 207,392 204,422 245,422 C 269,422 273,375 258,358 Z" fill="{color}" stroke="#000000" stroke-width="4.5" />
-                          <!-- Elásticos en las botas de los tobillos -->
-                          <path d="M 138,414 C 145,417 180,417 190,414" fill="none" stroke="#000" stroke-width="2.5" />
-                          <path d="M 209,414 C 219,417 254,417 261,414" fill="none" stroke="#000" stroke-width="2.5" />
-                          <line x1="200" y1="360" x2="200" y2="422" stroke="#000" stroke-width="4.5" />`
-                },
-                leggings: {
-                    name_en: "Leggings", name_es: "Mallas",
-                    svg: `<!-- Mallas sumamente ceñidas y finas al cuerpo base -->
-                          <path d="M 148,362 C 140,378 144,418 156,418 L 198,418 C 198,390 194,362 194,362 Z" fill="{color}" stroke="#000000" stroke-width="3.5" />
-                          <path d="M 206,362 C 206,390 202,418 244,418 C 254,418 258,378 252,362 Z" fill="{color}" stroke="#000000" stroke-width="3.5" />
-                          <line x1="200" y1="365" x2="200" y2="418" stroke="#000" stroke-width="3.5" />`
-                },
-                trousers: {
-                    name_en: "Trousers", name_es: "Pantalones de vestir",
-                    svg: `<!-- Caída formal recta clásica con línea de planchado sutil frontal -->
-                          <path d="M 144,360 C 132,380 140,420 156,420 L 198,420 C 198,390 192,360 192,360 Z" fill="{color}" stroke="#000000" stroke-width="4.5" />
-                          <path d="M 208,360 C 208,390 202,420 244,420 C 258,420 266,380 256,360 Z" fill="{color}" stroke="#000000" stroke-width="4.5" />
-                          <line x1="168" y1="364" x2="168" y2="416" stroke="#000" stroke-width="1.5" opacity="0.3" />
-                          <line x1="232" y1="364" x2="232" y2="416" stroke="#000" stroke-width="1.5" opacity="0.3" />
-                          <line x1="200" y1="365" x2="200" y2="420" stroke="#000" stroke-width="4.5" />`
-                }
-            },
-            shoes: {
-                sneakers: {
-                    name_en: "Sneakers", name_es: "Tenis/Zapatillas",
-                    svg: `<path d="M 134,420 C 134,400 196,400 196,420 C 196,432 134,432 134,420 Z" fill="{color}" stroke="#000000" stroke-width="4" />
-                          <path d="M 138,421 Q 165,410 192,421" fill="none" stroke="#ffffff" stroke-width="2.5" />
-                          <path d="M 204,420 C 204,400 266,400 266,420 C 266,432 204,432 204,420 Z" fill="{color}" stroke="#000000" stroke-width="4" />
-                          <path d="M 208,421 Q 235,410 262,421" fill="none" stroke="#ffffff" stroke-width="2.5" />`
-                },
-                boots: {
-                    name_en: "Boots", name_es: "Botas",
-                    svg: `<path d="M 134,410 L 196,410 L 196,430 L 134,430 Z" fill="{color}" stroke="#000" stroke-width="4" />
-                          <path d="M 204,410 L 266,410 L 266,430 L 204,430 Z" fill="{color}" stroke="#000" stroke-width="4" />
-                          <rect x="131" y="423" width="68" height="9" rx="3" fill="#000" />
-                          <rect x="201" y="423" width="68" height="9" rx="3" fill="#000" />`
-                },
-                sandals: {
-                    name_en: "Sandals", name_es: "Sandalias",
-                    svg: `<path d="M 134,420 C 134,405 196,405 196,420 Z" fill="#c69c6d" stroke="#000" stroke-width="3.5" />
-                          <path d="M 142,416 Q 165,406 188,416" fill="none" stroke="{color}" stroke-width="4" />
-                          <path d="M 204,420 C 204,405 266,405 266,420 Z" fill="#c69c6d" stroke="#000" stroke-width="3.5" />
-                          <path d="M 212,416 Q 235,406 258,416" fill="none" stroke="{color}" stroke-width="4" />`
-                },
-                slippers: {
-                    name_en: "Slippers", name_es: "Zapatillas de casa",
-                    svg: `<path d="M 134,420 C 134,400 196,400 196,420 Z" fill="{color}" stroke="#000000" stroke-width="3.5" />
-                          <circle cx="165" cy="410" r="8" fill="#ffffff" stroke="#000" stroke-width="2" />
-                          <path d="M 204,420 C 204,400 266,400 266,420 Z" fill="{color}" stroke="#000000" stroke-width="3.5" />
-                          <circle cx="235" cy="410" r="8" fill="#ffffff" stroke="#000" stroke-width="2" />`
-                },
-                dressshoes: {
-                    name_en: "Dress Shoes", name_es: "Zapatos de vestir",
-                    svg: `<path d="M 134,420 C 134,400 196,400 196,420 Z" fill="{color}" stroke="#000000" stroke-width="4" />
-                          <path d="M 204,420 C 204,400 266,400 266,420 Z" fill="{color}" stroke="#000000" stroke-width="4" />`
-                },
-                rainboots: {
-                    name_en: "Rain Boots", name_es: "Botas de agua",
-                    svg: `<path d="M 132,390 L 198,390 L 196,430 L 134,430 Z" fill="{color}" stroke="#000" stroke-width="4" />
-                          <path d="M 202,390 L 268,390 L 266,430 L 204,430 Z" fill="{color}" stroke="#000" stroke-width="4" />`
-                }
-            },
-            accessories: {
-                cap: {
-                    name_en: "Cap", name_es: "Gorra",
-                    svg: `<!-- Boné esportivo de aba curva clássico de desenho -->
-                          <path d="M 126 148 C 126 90, 274 90, 274 148 Z" fill="{color}" stroke="#000000" stroke-width="4" />
-                          <circle cx="200" cy="94" r="14" fill="#ff2a2a" stroke="#000000" stroke-width="3.5" />
-                          <path d="M 120 140 Q 200 125 280 140 L 277 158 Q 200 143 123 158 Z" fill="#ff2a2a" stroke="#000000" stroke-width="3.5" />`
-                },
-                hat: {
-                    name_en: "Hat", name_es: "Sombrero",
-                    svg: `<!-- Chapéu de feltro de aba larga elegante -->
-                          <path d="M 120 150 C 110 100, 290 100, 280 150 Z" fill="{color}" stroke="#000" stroke-width="4" />
-                          <ellipse cx="200" cy="115" rx="14" ry="14" fill="#ff2a2a" stroke="#000" stroke-width="3" />`
-                },
-                scarf: {
-                    name_en: "Scarf", name_es: "Bufanda",
-                    svg: `<!-- Cachecol macio enrolado com pontas soltas na jaqueta -->
-                          <rect x="156" y="235" width="88" height="20" rx="6" fill="{color}" stroke="#000" stroke-width="4" />
-                          <path d="M 165 250 L 158 315 L 180 315 L 182 250 Z" fill="{color}" stroke="#000" stroke-width="3.5" />`
-                },
-                gloves: {
-                    name_en: "Gloves", name_es: "Guantes",
-                    svg: `<!-- Luvas de frio quentinhas de feltro sobre as mãos -->
-                          <circle cx="110" cy="320" r="18" fill="{color}" stroke="#000000" stroke-width="4" />
-                          <circle cx="290" cy="320" r="18" fill="{color}" stroke="#000000" stroke-width="4" />`
-                },
-                necklace: {
-                    name_en: "Necklace", name_es: "Collar",
-                    svg: `<!-- Colar dourado de corrente com pingente redondo grande -->
-                          <path d="M 165 252 Q 200 285 235 252" fill="none" stroke="{color}" stroke-width="5" />
-                          <circle cx="200" cy="275" r="8" fill="#f1c40f" stroke="#000" stroke-width="2.5" />`
-                },
-                watch: {
-                    name_en: "Watch", name_es: "Reloj",
-                    svg: `<!-- Relógio de pulso clássico com visor redondo colorido -->
-                          <rect x="274" y="312" width="24" height="12" fill="#333" />
-                          <circle cx="286" cy="318" r="9" fill="{color}" stroke="#000" stroke-width="2" />`
-                },
-                headphones: {
-                    name_en: "Headphones", name_es: "Auriculares",
-                    svg: `<!-- Headset gamer acolchoado sobre a cabeça -->
-                          <path d="M 128 165 A 72 72 0 0 1 272 165" fill="none" stroke="{color}" stroke-width="8" stroke-linecap="round" />
-                          <path d="M 128 165 A 72 72 0 0 1 272 165" fill="none" stroke="#000" stroke-width="2.5" />
-                          <rect x="112" y="150" width="18" height="32" rx="6" fill="{color}" stroke="#000" stroke-width="4" />
-                          <rect x="270" y="150" width="18" height="32" rx="6" fill="{color}" stroke="#000" stroke-width="4" />`
-                },
-                backpack: {
-                    name_en: "Backpack", name_es: "Mochila",
-                    svg: `<!-- Alças de mochila escolar se sobrepondo sobre os ombros -->
-                          <path d="M 140 262 Q 155 290 152 320" fill="none" stroke="{color}" stroke-width="9" stroke-linecap="round" />
-                          <path d="M 140 262 Q 155 290 152 320" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" />
-                          <path d="M 260 262 Q 245 290 248 320" fill="none" stroke="{color}" stroke-width="9" stroke-linecap="round" />
-                          <path d="M 260 262 Q 245 290 248 320" fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" />`
-                }
-            }
-        };
-
-        // Representações das bases de Stan, Wendy, Kyle, Kenny com escalamento preciso do retrato
-        const characterBases = {
-            stan: {
-                label: "Stan Base",
-                backHair: ``,
-                frontHair: `
-                    <g transform="translate(75, 27.5) scale(2.5)">
-                        <!-- Domo azul clássico do gorro do Stan -->
-                        <path d="M 23 45 C 23 15, 77 15, 77 45 Z" fill="#3498db" stroke="#000" stroke-width="2.5"/>
-                        <!-- Pompão macio de feltro vermelho do gorro -->
-                        <circle cx="50" cy="18" r="6" fill="#e74c3c" stroke="#000" stroke-width="1.8"/>
-                        <!-- Doblez rojo del gorro -->
-                        <path d="M 21 42 Q 50 32 79 42 L 77 48 Q 50 38 23 48 Z" fill="#e74c3c" stroke="#000" stroke-width="1.8"/>
-                    </g>
-                `
-            },
-            wendy: {
-                label: "Wendy Base",
-                backHair: `
-                    <g transform="translate(75, 27.5) scale(2.5)">
-                        <!-- Cabelo liso longo de feltro preto da Wendy -->
-                        <path d="M 20 50 Q 15 95 30 100 L 70 100 Q 85 95 80 50 Z" fill="#1a1a1a" stroke="#000" stroke-width="2.5"/>
-                    </g>
-                `,
-                frontHair: `
-                    <g transform="translate(75, 27.5) scale(2.5)">
-                        <!-- Mechones delanteros laterales de Wendy cayendo sobre las mejillas -->
-                        <path d="M 22 45 Q 16 75 22 80 Q 25 80 25 70 C 22 60 22 50 25 45" fill="#1a1a1a" stroke="#000" stroke-width="1" />
-                        <path d="M 78 45 Q 84 75 78 80 Q 75 80 75 70 C 78 60 78 50 75 45" fill="#1a1a1a" stroke="#000" stroke-width="1" />
-                        <!-- El icónico flequillo de 3 picos en la frente de Wendy -->
-                        <polygon points="50,55 45,47 55,47" fill="#1a1a1a" stroke="#000" stroke-width="0.8" />
-                        <polygon points="34,53 30,47 39,47" fill="#1a1a1a" stroke="#000" stroke-width="0.8" />
-                        <polygon points="66,53 61,47 70,47" fill="#1a1a1a" stroke="#000" stroke-width="0.8" />
-                        <!-- Boina rosa característica oficial da Wendy -->
-                        <g id="wendy-beret">
-                            <!-- Copa principal da boina rosa -->
-                            <path d="M 20 45 C 10 20, 90 20, 80 45 Z" fill="#ff5fa2" stroke="#000" stroke-width="2.5"/>
-                            <!-- Faixa de contorno preta na testa -->
-                            <path d="M 19 43 Q 50 32 81 43 L 79 49 Q 50 38 21 49 Z" fill="#2c3e50" stroke="#000" stroke-width="1.5"/>
-                            <!-- Botão preto da ponta da boina -->
-                            <circle cx="50" cy="20" r="5" fill="#000" stroke="#000" stroke-width="1.5"/>
-                        </g>
-                    </g>
-                `
-            },
-            kyle: {
-                label: "Kyle Base",
-                backHair: ``,
-                frontHair: `
-                    <g transform="translate(75, 27.5) scale(2.5)">
-                        <!-- Kyle Green Earflap Hat -->
-                        <path d="M 20 42 C 20 15, 80 15, 80 42 Z" fill="#2ecc71" stroke="#000" stroke-width="2.5"/>
-                        <rect x="14" y="38" width="10" height="25" rx="3" fill="#2ecc71" stroke="#000" stroke-width="2"/>
-                        <rect x="76" y="38" width="10" height="25" rx="3" fill="#2ecc71" stroke="#000" stroke-width="2"/>
-                        <path d="M 23 44 L 77 44 L 70 34 L 30 34 Z" fill="#ff7f27" stroke="#000" stroke-width="2"/>
-                    </g>
-                `
-            },
-            kenny: {
-                // Para Kenny, dibujamos la capucha y la cara juntas en sp-head para que no interfieran con las de Stan/Kyle/Wendy
-                label: "Kenny Base",
-                backHair: ``,
-                frontHair: ``
-            }
-        };
-
-        // Estado ativo da aplicação
-        let state = {
-            activeCharacter: "stan",
-            dyeFocus: "tops",
-            activeSpot: "classroom", // Spot ativo padrão
-            wardrobe: {
-                tops: "", // Começa vazio para exibir o casaco padrão de South Park
-                bottoms: "",
-                shoes: "",
-                accessories: ""
-            },
-            colors: {
-                tops: "#8d6e63", // Marrom oficial do casaco do Stan
-                bottoms: "#2980b9", // Azul oficial da calça do Stan
-                shoes: "#2c3e50",
-                accessories: "#3498db"
-            },
-            soundsEnabled: true,
-            animationMode: "none",
-            learnedWords: new Set(["hoodie", "tshirt", "jacket", "shirt", "coat", "vest", "jeans", "skirt", "shorts", "sweatpants", "leggings", "trousers", "sneakers", "boots", "cap", "hat", "scarf", "gloves"]) // 15 palavras iniciais aprendidas para progresso
-        };
-
-        window.onload = function() {
-            renderCrayons();
-            renderCategoryGrids();
-            updateSpotUI();
-            updateCharacterSVG();
-            updateInterfaceLabels();
-            
-            setTimeout(() => {
-                showSpeechBubble("Dude! Respeto mi estilo!");
-                speakText("Look at my style!");
-            }, 1000);
-        };
-
-        function renderCrayons() {
-            const container = document.getElementById('crayons-container');
-            container.innerHTML = '';
-
-            crayons.forEach(c => {
-                const button = document.createElement('button');
-                button.onclick = () => selectColor(c.hex, c.name);
-                button.className = "flex flex-col items-center justify-between p-1 border-2 border-black rounded-none bg-white hover:-translate-y-1 hover:shadow-md transition-all active:translate-y-0.5";
-                
-                button.innerHTML = `
-                    <svg viewBox="0 0 30 70" class="w-8 h-14">
-                        <polygon points="15,2 5,18 25,18" fill="${c.hex}" stroke="#000" stroke-width="2.5"/>
-                        <rect x="5" y="18" width="20" height="42" fill="${c.hex}" stroke="#000" stroke-width="2.5"/>
-                        <rect x="5" y="28" width="20" height="14" fill="#fff" opacity="0.6" stroke="#000" stroke-width="1"/>
-                        <line x1="5" y1="35" x2="25" y2="35" stroke="#000" stroke-width="1.5" />
-                    </svg>
-                    <span class="text-[9px] font-black text-black uppercase mt-1 truncate w-full text-center">${c.name}</span>
-                `;
-                container.appendChild(button);
-            });
+        // Acciones botones
+        document.getElementById('puzzle-pronounce-btn').onclick = () => speakWord(puzzleAnimal.name);
+        
+        const nextBtn = document.getElementById('puzzle-next-btn');
+        if (puzzleLevel < 3) {
+          nextBtn.innerText = "Next Level ➔";
+          nextBtn.onclick = () => initPuzzle(puzzleLevel + 1);
+        } else {
+          nextBtn.innerText = "Reset ↺";
+          nextBtn.onclick = () => initPuzzle(1);
         }
 
-        function renderCategoryGrids() {
-            const categories = ['tops', 'bottoms', 'shoes', 'accessories'];
-            
-            categories.forEach(category => {
-                const container = document.getElementById(`grid-${category}`);
-                container.innerHTML = '';
+        speakWord(puzzleAnimal.name);
+        unlockAnimal(puzzleAnimal.id);
+      }
+      renderPuzzleGrid();
+    }
 
-                // Opção vazia de remover roupa
-                const removeCard = document.createElement('div');
-                removeCard.onclick = () => selectGarment(category, '');
-                removeCard.className = `inner-paper-card rounded-none p-2 flex flex-col items-center justify-center cursor-pointer hover:bg-red-100 transition-all text-center h-[105px] bg-white`;
-                removeCard.innerHTML = `
-                    <i class="fa-solid fa-ban text-lg text-red-500 mb-1"></i>
-                    <span class="text-[10px] font-black uppercase block text-red-600">No Item</span>
-                    <span class="text-[8px] text-gray-500 block uppercase font-bold">(Quitar)</span>
-                `;
-                container.appendChild(removeCard);
+    function reshufflePuzzle() {
+      initPuzzle(puzzleLevel);
+    }
 
-                // Carregar itens dinâmicos do banco de dados
-                const items = clothingData[category];
-                Object.keys(items).forEach(key => {
-                    const item = items[key];
-                    const isActive = state.wardrobe[category] === key;
-                    
-                    let previewColor = "#eaeaea";
-                    if (key === "hoodie") previewColor = "#e74c3c";
-                    if (key === "tshirt") previewColor = "#3498db";
-                    if (key === "jacket") previewColor = "#2ecc71";
-                    if (key === "shirt") previewColor = "#1abc9c";
-                    if (key === "coat") previewColor = "#8d6e63";
-                    if (key === "vest") previewColor = "#27ae60";
 
-                    if (key === "jeans") previewColor = "#3498db";
-                    if (key === "skirt") previewColor = "#e74c3c";
-                    if (key === "shorts") previewColor = "#ffdcb4"; // color piel para short preview
-                    if (key === "sweatpants") previewColor = "#2ecc71";
-                    if (key === "leggings") previewColor = "#9b59b6";
-                    if (key === "trousers") previewColor = "#2c3e50";
+    // --- 4. CONFIGURACIÓN DEL MINIJUEGO DE DELETREO (Spelling) ---
+    function initSpelling() {
+      spellingQuestion = ANIMAL_DATABASE[Math.floor(Math.random() * ANIMAL_DATABASE.length)];
+      builtWord = "";
+      spellingCompleted = false;
 
-                    if (key === "sneakers") previewColor = "#7f8c8d";
-                    if (key === "boots") previewColor = "#8d6e63";
-                    if (key === "sandals") previewColor = "#2ecc71";
-                    if (key === "slippers") previewColor = "#ff9ff3";
-                    if (key === "dressshoes") previewColor = "#5d4037";
-                    if (key === "rainboots") previewColor = "#2980b9";
+      document.getElementById('spelling-svg-container').innerHTML = spellingQuestion.svg;
+      document.getElementById('spelling-baby-name').innerText = spellingQuestion.babyName;
+      document.getElementById('spelling-sound-btn').onclick = () => playOnomatopoeia(spellingQuestion.id);
 
-                    if (key === "cap") previewColor = "#3498db";
-                    if (key === "hat") previewColor = "#9b59b6";
-                    if (key === "scarf") previewColor = "#e74c3c";
-                    if (key === "gloves") previewColor = "#34495e";
-                    if (key === "necklace") previewColor = "#f1c40f";
-                    if (key === "watch") previewColor = "#e67e22";
-                    if (key === "headphones") previewColor = "#2c3e50";
-                    if (key === "backpack") previewColor = "#2980b9";
+      const targetWord = spellingQuestion.name.toUpperCase();
+      // Revuelve letras
+      scrambledLetters = targetWord.split('').map((letter, idx) => ({
+        id: idx,
+        val: letter,
+        used: false
+      })).sort(() => 0.5 - Math.random());
 
-                    if (isActive) {
-                        previewColor = state.colors[category];
-                    }
+      document.getElementById('spelling-feedback').classList.add('hidden');
+      renderSpellingWord();
+      renderSpellingBubbles();
+      changeScreen('spelling');
+    }
 
-                    const itemPreviewSvg = item.svg.replace(/{color}/g, previewColor);
+    function renderSpellingWord() {
+      const container = document.getElementById('spelling-built-word');
+      container.innerHTML = '';
 
-                    const card = document.createElement('div');
-                    card.onclick = () => selectGarment(category, key);
-                    card.className = `inner-paper-card rounded-none p-2 flex flex-col items-center justify-between cursor-pointer hover:-translate-y-0.5 hover:shadow-md transition-all h-[105px] bg-white ${isActive ? 'ring-4 ring-yellow-400 bg-yellow-50' : ''}`;
-                    
-                    card.innerHTML = `
-                        <div class="w-full h-11 flex items-center justify-center overflow-hidden">
-                            <svg viewBox="100 80 200 370" class="w-full h-full drop-shadow-sm">
-                                ${itemPreviewSvg}
-                            </svg>
-                        </div>
-                        <div class="text-center w-full mt-1 border-t border-black pt-1">
-                            <span class="text-[10px] font-black text-black uppercase block leading-none truncate">${item.name_en}</span>
-                            <span class="text-[8px] text-gray-500 font-bold block leading-none truncate mt-0.5">(${item.name_es})</span>
-                        </div>
-                    `;
-                    container.appendChild(card);
-                });
-            });
+      if (builtWord.length === 0) {
+        container.innerHTML = '<span class="text-xs text-amber-600 font-bold animate-pulse">Tap letters below...</span>';
+      } else {
+        builtWord.split('').map((char) => {
+          const letterSpan = document.createElement('span');
+          letterSpan.className = "text-xl font-black text-amber-900 border-b-4 border-amber-500 px-1 animate-bounce";
+          letterSpan.innerText = char;
+          container.appendChild(letterSpan);
+        });
+      }
+    }
+
+    function renderSpellingBubbles() {
+      const container = document.getElementById('spelling-bubbles');
+      container.innerHTML = '';
+
+      scrambledLetters.forEach(letterObj => {
+        const btn = document.createElement('button');
+        btn.innerText = letterObj.val;
+        btn.disabled = letterObj.used || spellingCompleted;
+        
+        if (letterObj.used) {
+          btn.className = "w-10 h-10 rounded-full font-black text-sm flex items-center justify-center bg-slate-100 border-slate-200 text-slate-300 opacity-40 cursor-not-allowed border-b-2";
+        } else {
+          btn.className = "w-10 h-10 rounded-full font-black text-sm flex items-center justify-center bg-amber-400 hover:bg-amber-500 text-amber-950 border-amber-600 border-b-2 active:border-b-0 transition-all shadow";
         }
 
-        // Alterna entre los escenarios/spots clásicos
-        function setSpot(spotKey) {
-            playBeep();
-            state.activeSpot = spotKey;
-            
-            updateSpotUI();
-            
-            const spotName = spots[state.activeSpot].name;
-            showToast(`Spot: ${spotName}`);
-            speakText(`Spot changed to ${spotName}!`);
+        btn.onclick = () => tapSpellingLetter(letterObj);
+        container.appendChild(btn);
+      });
+    }
+
+    function tapSpellingLetter(letterObj) {
+      if (spellingCompleted) return;
+
+      letterObj.used = true;
+      builtWord += letterObj.val;
+
+      renderSpellingWord();
+      renderSpellingBubbles();
+
+      const targetWord = spellingQuestion.name.toUpperCase();
+      const feedback = document.getElementById('spelling-feedback');
+
+      if (builtWord === targetWord) {
+        spellingCompleted = true;
+        feedback.className = "p-2 rounded-xl text-center font-extrabold text-[11px] my-1 max-w-sm mx-auto w-full bg-emerald-100 text-emerald-800";
+        feedback.innerText = MOTIVATIONAL_PHRASES[Math.floor(Math.random() * MOTIVATIONAL_PHRASES.length)] + " You spelled it! +10 Stars!";
+        feedback.classList.remove('hidden');
+        updateStarsAndRank(10);
+        triggerConfetti();
+        playOnomatopoeia(spellingQuestion.id);
+        renderSpellingBubbles(); // Desactivar burbujas sobrantes
+      } else if (builtWord.length === targetWord.length) {
+        // Palabra terminada e incorrecta
+        feedback.className = "p-2 rounded-xl text-center font-extrabold text-[11px] my-1 max-w-sm mx-auto w-full bg-rose-100 text-rose-800";
+        feedback.innerText = `Uh oh! That spelled "${builtWord}". Correct is "${targetWord}". Try again! 💫`;
+        feedback.classList.remove('hidden');
+      }
+    }
+
+    function resetSpellingWord() {
+      builtWord = "";
+      spellingCompleted = false;
+      scrambledLetters.forEach(l => l.used = false);
+      document.getElementById('spelling-feedback').classList.add('hidden');
+      renderSpellingWord();
+      renderSpellingBubbles();
+    }
+
+
+    // --- 5. CONFIGURACIÓN DEL CLASIFICADOR DE HÁBITATS ---
+    function initHabitats() {
+      habitatQuestion = ANIMAL_DATABASE[Math.floor(Math.random() * ANIMAL_DATABASE.length)];
+      habitatCompleted = false;
+
+      document.getElementById('habitat-svg-container').innerHTML = habitatQuestion.svg;
+      document.getElementById('habitat-sound-btn').onclick = () => playOnomatopoeia(habitatQuestion.id);
+      document.getElementById('habitat-feedback').classList.add('hidden');
+
+      // Restaurar estilos de opciones
+      const buttons = document.querySelectorAll('.habitat-opt-btn');
+      buttons.forEach(btn => {
+        btn.disabled = false;
+        if (btn.innerText.includes('SAFARI')) {
+          btn.className = "habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 border-yellow-400 bg-yellow-50 text-yellow-800 hover:bg-yellow-100";
+        } else if (btn.innerText.includes('JUNGLE')) {
+          btn.className = "habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 border-emerald-400 bg-emerald-50 text-emerald-800 hover:bg-emerald-100";
+        } else if (btn.innerText.includes('SEA')) {
+          btn.className = "habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 border-blue-400 bg-blue-50 text-blue-800 hover:bg-blue-100";
+        } else {
+          btn.className = "habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 border-pink-400 bg-pink-50 text-pink-800 hover:bg-pink-100";
         }
+      });
 
-        function toggleSpot() {
-            // Respeta la interfaz anterior pero redirige al nuevo setSpot secuencial
-            const order = ['classroom', 'bus_stop', 'neighborhood'];
-            let nextIndex = (order.indexOf(state.activeSpot) + 1) % order.length;
-            setSpot(order[nextIndex]);
-        }
+      changeScreen('habitats');
+    }
 
-        function updateSpotUI() {
-            const container = document.getElementById('spot-container');
-            const bgElement = document.getElementById('spot-background');
-            const deskElement = document.getElementById('character-platform');
-            const activeSpotData = spots[state.activeSpot];
+    function selectHabitat(selected) {
+      if (habitatCompleted) return;
+      habitatCompleted = true;
 
-            // Cambiar color de fondo base
-            container.style.backgroundColor = activeSpotData.color;
+      const buttons = document.querySelectorAll('.habitat-opt-btn');
+      buttons.forEach(btn => btn.disabled = true);
 
-            // Inyectar HTML del fondo
-            bgElement.innerHTML = activeSpotData.html;
+      const feedback = document.getElementById('habitat-feedback');
+      feedback.classList.remove('hidden');
 
-            // Cambiar clase o apariencia de la mesa/suplemento donde se apoya el avatar
-            deskElement.className = `absolute bottom-0 w-60 h-7 border-t-3 border-x-3 border-black rounded-t z-0 shadow-inner ${activeSpotData.platformClass}`;
-        }
+      if (selected === habitatQuestion.category) {
+        feedback.className = "p-2 rounded-xl text-center font-extrabold text-[11px] mb-1.5 max-w-sm mx-auto w-full bg-emerald-100 text-emerald-800 border border-emerald-300";
+        feedback.innerText = MOTIVATIONAL_PHRASES[Math.floor(Math.random() * MOTIVATIONAL_PHRASES.length)] + " Correct Match! +5 Stars!";
+        
+        updateStarsAndRank(5);
+        triggerConfetti();
+        playOnomatopoeia(habitatQuestion.id);
 
-        function changeCharacter(charName) {
-            playBeep();
-            state.activeCharacter = charName;
-            
-            // Ocultar todos los badges
-            document.getElementById('badge-stan').classList.add('hidden');
-            document.getElementById('badge-wendy').classList.add('hidden');
-            document.getElementById('badge-kyle').classList.add('hidden');
-            document.getElementById('badge-kenny').classList.add('hidden');
-            
-            // Mostrar badge seleccionado
-            document.getElementById(`badge-${charName}`).classList.remove('hidden');
+        // Resaltar en verde el correcto
+        buttons.forEach(btn => {
+          if (btn.innerText.includes(selected.toUpperCase())) {
+            btn.className = "habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 bg-emerald-500 text-white border-emerald-600 scale-105 shadow-md";
+          } else {
+            btn.className = "habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 opacity-40";
+          }
+        });
+      } else {
+        feedback.className = "p-2 rounded-xl text-center font-extrabold text-[11px] mb-1.5 max-w-sm mx-auto w-full bg-rose-100 text-rose-800 border border-rose-300";
+        feedback.innerText = `Nice try! The ${habitatQuestion.name} actually lives in the ${habitatQuestion.category}! 🐾`;
 
-            // Carga de atuendos oficiales limpios al alternar
-            if (charName === "stan") {
-                state.wardrobe.tops = "";
-                state.colors.tops = "#8d6e63"; // Marrón Stan
-                state.wardrobe.bottoms = "";
-                state.colors.bottoms = "#2980b9"; // Calça azul Stan
-                state.wardrobe.shoes = "";
-                state.colors.shoes = "#2c3e50";
-                state.wardrobe.accessories = ""; 
-                
-                showSpeechBubble("Dude! Respeto mi estilo!");
-                speakText("Stan activated!");
-            } else if (charName === "wendy") {
-                state.wardrobe.tops = "";
-                state.colors.tops = "#9c27b0"; // Casaco roxo Wendy
-                state.wardrobe.bottoms = "";
-                state.colors.bottoms = "#ffeb3b"; // Calça amarela Wendy
-                state.wardrobe.shoes = "";
-                state.colors.shoes = "#2c3e50";
-                state.wardrobe.accessories = ""; 
+        // Resaltar seleccionado en rojo y correcto en verde
+        buttons.forEach(btn => {
+          if (btn.innerText.includes(habitatQuestion.category.toUpperCase())) {
+            btn.className = "habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 bg-emerald-500 text-white border-emerald-600 shadow-md";
+          } else if (btn.innerText.includes(selected.toUpperCase())) {
+            btn.className = "habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 bg-rose-500 text-white border-rose-600 opacity-80";
+          } else {
+            btn.className = "habitat-opt-btn py-2 px-3 border-2 rounded-2xl font-black text-xs transition-all flex items-center justify-center gap-2 opacity-40";
+          }
+        });
+      }
+    }
 
-                showSpeechBubble("Hi! Look at my beautiful beret!");
-                speakText("Wendy activated!");
-            } else if (charName === "kyle") {
-                state.wardrobe.tops = "";
-                state.colors.tops = "#ff7f27"; // Abrigo naranja kyle
-                state.wardrobe.bottoms = "";
-                state.colors.bottoms = "#8d6e63"; // Pantalón marrón kyle
-                state.wardrobe.shoes = "";
-                state.colors.shoes = "#2c3e50";
-                state.wardrobe.accessories = ""; 
 
-                showSpeechBubble("Ready to learn English!");
-                speakText("Kyle activated!");
-            } else if (charName === "kenny") {
-                state.wardrobe.tops = "";
-                state.colors.tops = "#ff7f27"; // Sudadera Kenny
-                state.wardrobe.bottoms = "";
-                state.colors.bottoms = "#ff7f27"; // Pantalón Kenny
-                state.wardrobe.shoes = "";
-                state.colors.shoes = "#2c3e50";
-                state.wardrobe.accessories = ""; 
-
-                showSpeechBubble("Mmmph mmph!");
-                speakText("Kenny activated!");
-            }
-            
-            updateCharacterSVG();
-            renderCategoryGrids();
-            updateInterfaceLabels();
-        }
-
-        function selectGarment(category, itemKey) {
-            playBeep();
-            state.wardrobe[category] = itemKey;
-            
-            state.dyeFocus = category;
-
-            if (itemKey) {
-                state.learnedWords.add(itemKey);
-                showToast(`Equipped ${clothingData[category][itemKey].name_en}!`);
-                speakText(`${hexToColorName(state.colors[category])} ${clothingData[category][itemKey].name_en}`);
-                showSpeechBubble("Awesome!");
-            } else {
-                showToast(`Removed item`);
-            }
-
-            updateCharacterSVG();
-            renderCategoryGrids();
-            updateInterfaceLabels();
-        }
-
-        function selectColor(hex, colorName) {
-            playBeep();
-            const category = state.dyeFocus;
-            state.colors[category] = hex;
-
-            const activeItem = state.wardrobe[category];
-            if (activeItem) {
-                speakText(`${colorName} ${clothingData[category][activeItem].name_en}!`);
-                showSpeechBubble(`${colorName} ${clothingData[category][activeItem].name_en}!`);
-            } else {
-                speakText(colorName);
-                showSpeechBubble(colorName);
-            }
-
-            updateCharacterSVG();
-            renderCategoryGrids();
-        }
-
-        function updateCharacterSVG() {
-            // 1. Configurar o cabelo ativo do personagem usando escala do retrato polaroid
-            const hairData = characterBases[state.activeCharacter];
-            document.getElementById('sp-hair-back').innerHTML = hairData.backHair;
-            document.getElementById('sp-hair-front').innerHTML = hairData.frontHair;
-
-            // 2. Configurar cabeça e rosto originais de forma UNIFICADA (Evita rostos invisíveis)
-            const headLayer = document.getElementById('sp-head');
-            if (state.activeCharacter === 'kenny') {
-                // Desenhar a carinha do Kenny oficial com fundo de capuz escuro clássico (#2c1b11)
-                headLayer.innerHTML = `
-                    <g transform="translate(75, 27.5) scale(2.5)">
-                        <!-- Capucha naranja externa de Kenny -->
-                        <circle cx="50" cy="55" r="29.5" fill="#ff7f27" stroke="#000" stroke-width="2.5" />
-                        <!-- Sombra interior de la capucha oficial (No morado!) -->
-                        <ellipse cx="50" cy="55" rx="18" ry="21" fill="#2d1a10" stroke="#000" stroke-width="2" />
-                        <!-- Rostro de piel interna visible -->
-                        <ellipse cx="50" cy="55" rx="14.5" ry="16.5" fill="#ffdcb4" />
-                        <!-- Ojos grandes característicos -->
-                        <ellipse cx="44" cy="53" rx="7" ry="9" fill="#fff" stroke="#000" stroke-width="1.8"/>
-                        <ellipse cx="56" cy="53" rx="7" ry="9" fill="#fff" stroke="#000" stroke-width="1.8"/>
-                        <!-- Pupilas negras de Kenny -->
-                        <circle cx="44" cy="53" r="2" fill="#000"/>
-                        <circle cx="56" cy="53" r="2" fill="#000"/>
-                    </g>
-                `;
-            } else {
-                // Rostro estándar para Stan, Wendy y Kyle (idéntico al icono de selección)
-                headLayer.innerHTML = `
-                    <g transform="translate(75, 27.5) scale(2.5)">
-                        <circle cx="50" cy="55" r="30" fill="#ffdcb4" stroke="#000" stroke-width="2.5"/>
-                        <ellipse cx="40" cy="53" rx="9" ry="11" fill="#fff" stroke="#000" stroke-width="2"/>
-                        <ellipse cx="60" cy="53" rx="9" ry="11" fill="#fff" stroke="#000" stroke-width="2"/>
-                        <circle cx="44" cy="54" r="2.5" fill="#000"/>
-                        <circle cx="56" cy="54" r="2.5" fill="#000"/>
-                        <path id="character-mouth" d="M 45 74 Q 50 78 55 74" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
-                    </g>
-                `;
-            }
-
-            // Ocultar boina padrão da Wendy se um boné/chapéu acessório estiver equipado
-            const beretEl = document.getElementById('wendy-beret');
-            if (beretEl) {
-                if (state.wardrobe.accessories === 'cap' || state.wardrobe.accessories === 'hat') {
-                    beretEl.setAttribute('display', 'none');
-                } else {
-                    beretEl.setAttribute('display', 'block');
-                }
-            }
-
-            // --- RESOLUÇÃO FINAL CONTRA ROUPAS ENCIMADAS (Real e Orgânico) ---
-            // Se houver uma camisa equipada, ocultamos totalmente o traço do corpo base de baixo
-            const baseTorso = document.querySelector('#sp-torso');
-            if (state.wardrobe.tops) {
-                baseTorso.setAttribute('display', 'none');
-            } else {
-                baseTorso.setAttribute('display', 'block');
-                const baseTorsoPath = baseTorso.querySelector('path');
-                if (baseTorsoPath) {
-                    let defaultTorsoColor = '#8d6e63'; // Stan
-                    if (state.activeCharacter === 'wendy') defaultTorsoColor = '#9c27b0';
-                    if (state.activeCharacter === 'kyle') defaultTorsoColor = '#ff7f27';
-                    if (state.activeCharacter === 'kenny') defaultTorsoColor = '#ff7f27';
-                    baseTorsoPath.setAttribute('fill', defaultTorsoColor);
-                }
-            }
-
-            // Oculta pernas originais se calças novas estiverem ativas
-            const baseLegL = document.getElementById('sp-leg-l');
-            const baseLegR = document.getElementById('sp-leg-r');
-            if (state.wardrobe.bottoms) {
-                if (baseLegL) baseLegL.setAttribute('display', 'none');
-                if (baseLegR) baseLegR.setAttribute('display', 'none');
-            } else {
-                if (baseLegL) {
-                    baseLegL.setAttribute('display', 'block');
-                    let defaultLegColor = '#2980b9'; // Stan
-                    if (state.activeCharacter === 'wendy') defaultLegColor = '#ffeb3b';
-                    if (state.activeCharacter === 'kyle') defaultLegColor = '#8d6e63';
-                    if (state.activeCharacter === 'kenny') defaultLegColor = '#ff7f27';
-                    baseLegL.setAttribute('fill', defaultLegColor);
-                }
-                if (baseLegR) {
-                    baseLegR.setAttribute('display', 'block');
-                    let defaultLegColor = '#2980b9';
-                    if (state.activeCharacter === 'wendy') defaultLegColor = '#ffeb3b';
-                    if (state.activeCharacter === 'kyle') defaultLegColor = '#8d6e63';
-                    if (state.activeCharacter === 'kenny') defaultLegColor = '#ff7f27';
-                    baseLegR.setAttribute('fill', defaultLegColor);
-                }
-            }
-
-            // Determinar cores de mangas e luvas dinâmicas para encaixe natural
-            let defaultArmColor = '#8d6e63';
-            if (state.activeCharacter === 'wendy') defaultArmColor = '#9c27b0';
-            if (state.activeCharacter === 'kyle') defaultArmColor = '#ff7f27';
-            if (state.activeCharacter === 'kenny') defaultArmColor = '#ff7f27';
-
-            const armColor = state.wardrobe.tops ? state.colors.tops : defaultArmColor;
-
-            let handColor = '#e74c3c'; // Stan
-            if (state.activeCharacter === 'wendy') handColor = '#f1c40f';
-            if (state.activeCharacter === 'kyle') handColor = '#2ecc71';
-            if (state.activeCharacter === 'kenny') handColor = '#8d6e63';
-            
-            if (state.wardrobe.accessories === 'gloves') {
-                handColor = state.colors.accessories;
-            }
-
-            // Se for camiseta de manga curta ou colete, os braços aparecem em tom de piel de forma realista
-            const isShortSleeve = state.wardrobe.tops === 'tshirt' || state.wardrobe.tops === 'vest';
-            const limbColor = isShortSleeve ? '#ffdcb4' : armColor;
-
-            document.getElementById('sp-arm-l').setAttribute('stroke', limbColor);
-            document.getElementById('sp-arm-r').setAttribute('stroke', limbColor);
-            document.getElementById('sp-hand-l').setAttribute('fill', handColor);
-            document.getElementById('sp-hand-r').setAttribute('fill', handColor);
-            document.getElementById('sp-thumb-l').setAttribute('fill', handColor);
-            document.getElementById('sp-thumb-r').setAttribute('fill', handColor);
-
-            const shoeColor = state.wardrobe.shoes ? state.colors.shoes : '#2c3e50';
-            document.getElementById('sp-foot-l').setAttribute('fill', shoeColor);
-            document.getElementById('sp-foot-r').setAttribute('fill', shoeColor);
-
-            // 3. Renderizado dinámico de roupas equipadas
-            // Tops (Camisas/Jaquetas)
-            const topsLayer = document.getElementById('layer-tops');
-            const equippedTops = state.wardrobe.tops;
-            if (equippedTops && clothingData.tops[equippedTops]) {
-                const color = state.colors.tops;
-                topsLayer.innerHTML = clothingData.tops[equippedTops].svg.replace(/{color}/g, color);
-            } else {
-                // Renders clásicos originales se nenhuma ropa personalizada estiver equipada
-                if (state.activeCharacter === 'stan') {
-                    topsLayer.innerHTML = `
-                        <path d="M 140,240 C 122,310 128,375 146,375 L 254,375 C 272,375 278,310 260,240 Z" fill="#8d6e63" stroke="#000" stroke-width="4" />
-                        <line x1="200" y1="244" x2="200" y2="375" stroke="#000" stroke-width="4" />
-                        <circle cx="200" cy="295" r="4.5" fill="#000" />
-                        <circle cx="200" cy="325" r="4.5" fill="#000" />
-                        <circle cx="200" cy="355" r="4.5" fill="#000" />
-                        <!-- Colar vermelho superposto do Stan -->
-                        <path d="M 162,240 C 168,260 196,260 198,240 Z" fill="#e74c3c" stroke="#000" stroke-width="3" />
-                        <path d="M 238,240 C 232,260 204,260 202,240 Z" fill="#e74c3c" stroke="#000" stroke-width="3" />
-                    `;
-                } else if (state.activeCharacter === 'wendy') {
-                    topsLayer.innerHTML = `
-                        <path d="M 140,240 C 122,310 128,375 146,375 L 254,375 C 272,375 278,310 260,240 Z" fill="#9c27b0" stroke="#000" stroke-width="4" />
-                        <line x1="200" y1="240" x2="200" y2="375" stroke="#000" stroke-width="4" />
-                        <!-- Colar roxo escuro da Wendy -->
-                        <path d="M 158,240 C 168,262 232,262 242,240 Z" fill="#4a148c" stroke="#000" stroke-width="3.5" />
-                    `;
-                } else if (state.activeCharacter === 'kyle') {
-                    topsLayer.innerHTML = `
-                        <path d="M 140,240 C 122,310 128,375 146,375 L 254,375 C 272,375 278,310 260,240 Z" fill="#ff7f27" stroke="#000" stroke-width="4" />
-                        <line x1="200" y1="240" x2="200" y2="375" stroke="#000" stroke-width="4" />
-                        <!-- Gran bolso frontal de kyle -->
-                        <rect x="175" y="300" width="50" height="40" rx="3" fill="#ff7f27" stroke="#000" stroke-width="3" />
-                        <!-- Gola verde -->
-                        <path d="M 158,240 C 168,262 232,262 242,240 Z" fill="#2ecc71" stroke="#000" stroke-width="3.5" />
-                    `;
-                } else if (state.activeCharacter === 'kenny') {
-                    topsLayer.innerHTML = `
-                        <path d="M 140,240 C 122,310 128,375 146,375 L 254,375 C 272,375 278,310 260,240 Z" fill="#ff7f27" stroke="#000" stroke-width="4" />
-                        <!-- Cordas do casaco do Kenny -->
-                        <path d="M 188 255 L 188 285" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round" />
-                        <path d="M 212 255 L 212 285" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round" />
-                    `;
-                }
-            }
-
-            // Bottoms (Calças/Saias)
-            const bottomsLayer = document.getElementById('layer-bottoms');
-            const equippedBottoms = state.wardrobe.bottoms;
-            if (equippedBottoms && clothingData.bottoms[equippedBottoms]) {
-                const color = state.colors.bottoms;
-                bottomsLayer.innerHTML = clothingData.bottoms[equippedBottoms].svg.replace(/{color}/g, color);
-            } else {
-                bottomsLayer.innerHTML = ''; 
-            }
-
-            // Sapatos e Acessórios
-            const categories = ['shoes', 'accessories'];
-            categories.forEach(cat => {
-                const layer = document.getElementById(`layer-${cat}`);
-                const equipped = state.wardrobe[cat];
-                if (equipped && clothingData[cat][equipped]) {
-                    const color = state.colors[cat];
-                    layer.innerHTML = clothingData[cat][equipped].svg.replace(/{color}/g, color);
-                } else {
-                    layer.innerHTML = '';
-                }
-            });
-
-            // Medidor de progresso
-            const maxWords = 45;
-            const count = state.learnedWords.size;
-            const pct = Math.min(100, (count / maxWords) * 100);
-            document.getElementById('progress-fill').style.width = `${pct}%`;
-            document.getElementById('progress-text').innerText = `${count}/${maxWords} WORDS LEARNED`;
-        }
-
-        function updateInterfaceLabels() {
-            const currentObj = state.wardrobe.tops;
-            document.getElementById('avatar-label').innerText = currentObj ? clothingData.tops[currentObj].name_en : "normal";
-            
-            const catTranslations = {
-                tops: "Tops (Camisas / Chaquetas)",
-                bottoms: "Bottoms (Pantalones / Faldas)",
-                shoes: "Shoes (Zapatos)",
-                accessories: "Accessories (Accesorios)"
-            };
-            document.getElementById('focused-category').innerText = catTranslations[state.dyeFocus];
-        }
-
-        function toggleDyeFocus() {
-            playBeep();
-            const order = ['tops', 'bottoms', 'shoes', 'accessories'];
-            let nextIndex = (order.indexOf(state.dyeFocus) + 1) % order.length;
-            state.dyeFocus = order[nextIndex];
-            updateInterfaceLabels();
-        }
-
-        function toggleSounds() {
-            state.soundsEnabled = !state.soundsEnabled;
-            const btn = document.getElementById('btn-sounds');
-            const icon = document.getElementById('sound-icon');
-            
-            if (state.soundsEnabled) {
-                btn.className = "bg-white hover:bg-gray-100 border-3 border-black py-2.5 px-3 rounded-none shadow-[3px_3px_0px_black] transition-all flex flex-col items-center justify-center";
-                icon.className = "fa-solid fa-volume-high";
-                speakText("Sounds on!");
-            } else {
-                btn.className = "bg-red-100 hover:bg-red-200 border-3 border-black py-2.5 px-3 rounded-none shadow-[3px_3px_0px_black] transition-all flex flex-col items-center justify-center";
-                icon.className = "fa-solid fa-volume-xmark";
-                window.speechSynthesis.cancel();
-            }
-        }
-
-        function toggleAnimations() {
-            playBeep();
-            const charSvg = document.getElementById('southpark-svg');
-            const towelie = document.getElementById('towelie-pet');
-            const icon = document.getElementById('anim-icon');
-            
-            if (state.animationMode === "none") {
-                state.animationMode = "bounce";
-                charSvg.className = "w-full max-w-[245px] h-[340px] drop-shadow-[5px_5px_0px_rgba(0,0,0,0.3)] z-10 bouncing-character";
-                towelie.className = "absolute bottom-6 left-10 w-14 h-20 z-20 transition-all pointer-events-none towelie-animated";
-                icon.className = "fa-solid fa-pause";
-                speakText("Let's dance!");
-            } else if (state.animationMode === "bounce") {
-                state.animationMode = "dance";
-                charSvg.className = "w-full max-w-[245px] h-[340px] drop-shadow-[5px_5px_0px_rgba(0,0,0,0.3)] z-10 dancing-character";
-                towelie.className = "absolute bottom-6 left-10 w-14 h-20 z-20 transition-all pointer-events-none towelie-animated";
-                icon.className = "fa-solid fa-arrows-spin";
-            } else {
-                state.animationMode = "none";
-                charSvg.className = "w-full max-w-[245px] h-[340px] drop-shadow-[5px_5px_0px_rgba(0,0,0,0.3)] z-10";
-                towelie.className = "absolute bottom-6 left-10 w-14 h-20 z-20 transition-all pointer-events-none";
-                icon.className = "fa-solid fa-play";
-                speakText("Stopped!");
-            }
-        }
-
-        // Síntese de voz em inglês para audição ativa
-        function speakText(text) {
-            if (!state.soundsEnabled) return;
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                const utterance = new SpeechSynthesisUtterance(text);
-                utterance.lang = 'en-US';
-                utterance.rate = 0.95;
-                utterance.pitch = 1.15; 
-                window.speechSynthesis.speak(utterance);
-            }
-        }
-
-        function speakFullOutfit() {
-            const currentTops = state.wardrobe.tops ? `${hexToColorName(state.colors.tops)} ${clothingData.tops[state.wardrobe.tops].name_en}` : "no shirt";
-            const currentBottoms = state.wardrobe.bottoms ? `${hexToColorName(state.colors.bottoms)} ${clothingData.bottoms[state.wardrobe.bottoms].name_en}` : "no trousers";
-            const currentShoes = state.wardrobe.shoes ? `${hexToColorName(state.colors.shoes)} ${clothingData.shoes[state.wardrobe.shoes].name_en}` : "no shoes";
-            const currentAcc = state.wardrobe.accessories ? `${hexToColorName(state.colors.accessories)} ${clothingData.accessories[state.wardrobe.accessories].name_en}` : "no accessories";
-
-            const description = `Look at me! I am wearing a ${currentTops}, with ${currentBottoms}, and stylish ${currentShoes}! Respect my style!`;
-            speakText(description);
-            showSpeechBubble(description);
-        }
-
-        function hexToColorName(hex) {
-            const found = crayons.find(c => c.hex.toLowerCase() === hex.toLowerCase());
-            return found ? found.name : "Custom";
-        }
-
-        // Toca um efeito sonoro de clique retrô
-        function playBeep() {
-            if (!state.soundsEnabled) return;
-            try {
-                const ctx = new (window.AudioContext || window.webkitAudioContext)();
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'sine';
-                osc.frequency.setValueAtTime(450, ctx.currentTime);
-                osc.frequency.exponentialRampToValueAtTime(150, ctx.currentTime + 0.1);
-                gain.gain.setValueAtTime(0.04, ctx.currentTime);
-                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
-                osc.connect(gain);
-                gain.connect(ctx.destination);
-                osc.start();
-                osc.stop(ctx.currentTime + 0.12);
-            } catch (e) {}
-        }
-
-        function showSpeechBubble(text) {
-            const bubble = document.getElementById('sp-speech');
-            const textEl = document.getElementById('sp-speech-text');
-            textEl.innerText = text;
-            bubble.classList.remove('opacity-0', 'translate-y-2');
-            bubble.classList.add('opacity-100', 'translate-y-0');
-            
-            setTimeout(() => {
-                bubble.classList.remove('opacity-100', 'translate-y-0');
-                bubble.classList.add('opacity-0', 'translate-y-2');
-            }, 4500);
-        }
-
-        function showToast(text) {
-            const toast = document.getElementById('sp-toast');
-            toast.innerText = text;
-            toast.classList.remove('hidden');
-            setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 1800);
-        }
-    </script>
+    // --- CARGA INICIAL ---
+    window.onload = () => {
+      // Sincronizar UI de inicio
+      updateStarsAndRank(0);
+      renderStickers();
+    };
+  </script>
 </body>
 </html>
